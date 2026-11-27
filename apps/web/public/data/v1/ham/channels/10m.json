@@ -1,0 +1,20 @@
+{
+ "bandId":"10m",
+ "rasterHz":10000,
+ "numbering":{
+  "sr":"IARU R1: RH1-RH8 = FM repeateri, izlaz 29,610 MHz + n x 10 kHz, ulaz -100 kHz.",
+  "en":"IARU R1: RH1-RH8 = FM repeaters, output 29.610 MHz + n x 10 kHz, input -100 kHz."
+ },
+ "channels":[
+  {"id":"29.600","designator":"29.600","kind":"spot","freqHz":29600000,"modes":["fm"],"usage":{"en":"FM calling channel"},"prov":[{"source":"iaru-r1-hf-2020","page":2,"kind":"transcribed"}]},
+  {"id":"29.610","designator":"29.610","kind":"spot","freqHz":29610000,"modes":["fm"],"usage":{"en":"FM simplex repeater (parrot, input + output)"},"prov":[{"source":"iaru-r1-hf-2020","page":2,"kind":"transcribed"}]},
+  {"id":"RH1","designator":"RH1","kind":"repeater","freqHz":29620000,"inputHz":29520000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH2","designator":"RH2","kind":"repeater","freqHz":29630000,"inputHz":29530000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH3","designator":"RH3","kind":"repeater","freqHz":29640000,"inputHz":29540000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH4","designator":"RH4","kind":"repeater","freqHz":29650000,"inputHz":29550000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH5","designator":"RH5","kind":"repeater","freqHz":29660000,"inputHz":29560000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH6","designator":"RH6","kind":"repeater","freqHz":29670000,"inputHz":29570000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH7","designator":"RH7","kind":"repeater","freqHz":29680000,"inputHz":29580000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]},
+  {"id":"RH8","designator":"RH8","kind":"repeater","freqHz":29690000,"inputHz":29590000,"shiftHz":-100000,"segmentId":"29620000-29700000","modes":["fm"],"withinRegulation":false,"prov":[{"source":"iaru-r1-hf-2020","page":2,"note":"IARU R1 repeater channel; RATEL Pravilnik Table 3 lists no repeater range for 10 m","kind":"derived"}]}
+ ]
+}
