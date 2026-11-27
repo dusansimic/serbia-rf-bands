@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { pickText } from "@/data/text"
 import { GROUP_IDS, groupColor, type GroupId } from "@/features/shared/groups"
 import { useRootData } from "@/features/shared/use-root-data"
-import { serializeSvc, useViewParams } from "@/features/shared/view-params"
+import { hamParamFor, serializeSvc, useViewParams } from "@/features/shared/view-params"
 import { useT } from "@/i18n"
 import { usePrefs, type ScaleMode } from "@/store/prefs"
 
@@ -13,8 +13,8 @@ export function FiltersBar() {
   const { manifest } = useRootData()
   const lang = usePrefs((s) => s.language)
   const setScaleMode = usePrefs((s) => s.setScaleMode)
-  const { svc, primary, ham, scale, update } = useViewParams()
-  const active = svc.size > 0 || primary || ham
+  const { svc, primary, ham, prefHam, scale, update } = useViewParams()
+  const active = svc.size > 0 || primary || ham !== prefHam
 
   const toggleGroup = (g: GroupId) => {
     const next = new Set(svc)
@@ -64,7 +64,7 @@ export function FiltersBar() {
           size="sm"
           className="min-h-8"
           pressed={ham}
-          onPressedChange={(v) => update({ ham: v ? "1" : null })}
+          onPressedChange={(v) => update({ ham: hamParamFor(v, prefHam) })}
         >
           {t.decade.filters.hamOnly}
         </Toggle>
@@ -93,7 +93,7 @@ export function FiltersBar() {
             variant="ghost"
             size="sm"
             className="min-h-8"
-            onClick={() => update({ svc: null, primary: null, ham: null })}
+            onClick={() => update({ svc: null, primary: null, ham: hamParamFor(prefHam, prefHam) })}
           >
             {t.decade.filters.clear}
           </Button>

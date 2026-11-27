@@ -13,7 +13,7 @@ export function FootnoteParamSheet() {
     <ResponsiveSheet
       open
       onOpenChange={(open) => {
-        if (!open) update({ fn: null })
+        if (!open) update({ fn: null }, { replace: true })
       }}
       title={t.footnote.title}
       description={t.footnote.open(fn)}

@@ -42,7 +42,7 @@ export function BandPage() {
           }
           return next
         },
-        { replace: true, preventScrollReset: true },
+        { preventScrollReset: true },
       ),
     [setSp],
   )
@@ -116,7 +116,7 @@ export function BandPage() {
                     type="button"
                     aria-pressed={f === s.freqHz}
                     onClick={() => patch({ f: f === s.freqHz ? null : String(s.freqHz) })}
-                    className="hover:bg-muted/40 aria-pressed:border-yellow-300 inline-flex min-h-8 items-center gap-2 rounded-md border px-2.5 text-xs"
+                    className="hover:bg-muted/40 aria-pressed:border-yellow-600 dark:aria-pressed:border-yellow-300 inline-flex min-h-8 items-center gap-2 rounded-md border px-2.5 text-xs"
                   >
                     <span className="tabular-nums">{formatHz(s.freqHz)}</span>
                     <span className="text-muted-foreground">{pickText(s.label, lang)}</span>

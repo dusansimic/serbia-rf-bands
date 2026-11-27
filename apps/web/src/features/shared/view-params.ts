@@ -35,13 +35,28 @@ export function patchParams(
   return next
 }
 
+/** `?ham=1` / `?ham=0` override the persisted default; absent = default. */
+export function parseHamParam(value: string | null, prefDefault: boolean): boolean {
+  return value === "1" ? true : value === "0" ? false : prefDefault
+}
+
+/** Param value for a wanted ham state: omitted when it equals the default. */
+export function hamParamFor(want: boolean, prefDefault: boolean): string | null {
+  return want === prefDefault ? null : want ? "1" : "0"
+}
+
 /** URL-backed view state shared by strip, decade view, header and sheets. */
 export function useViewParams() {
   const [sp, setSp] = useSearchParams()
   const prefScale = usePrefs((s) => s.scaleMode)
+  const prefHam = usePrefs((s) => s.hamOnly)
+  /** Filter changes push a history entry (back restores the previous filters); `replace` for transient state. */
   const update = useCallback(
-    (patch: Record<string, string | null>) => {
-      setSp((prev) => patchParams(prev, patch), { replace: true, preventScrollReset: true })
+    (patch: Record<string, string | null>, opts: { replace?: boolean } = {}) => {
+      setSp((prev) => patchParams(prev, patch), {
+        replace: opts.replace ?? false,
+        preventScrollReset: true,
+      })
     },
     [setSp],
   )
@@ -49,7 +64,8 @@ export function useViewParams() {
     search: sp.toString() ? `?${sp.toString()}` : "",
     svc: parseSvcParam(sp.get("svc")),
     primary: sp.get("primary") === "1",
-    ham: sp.get("ham") === "1",
+    ham: parseHamParam(sp.get("ham"), prefHam),
+    prefHam,
     scale: parseScaleParam(sp.get("scale")) ?? prefScale,
     f: parseFParam(sp.get("f")),
     fn: sp.get("fn"),
