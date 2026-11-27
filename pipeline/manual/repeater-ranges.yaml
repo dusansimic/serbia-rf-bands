@@ -1,0 +1,19 @@
+# RATEL Pravilnik 82/24, Table 3: frequency ranges for amateur repeaters (PDF pages 4-5 of ratel-pravilnik-ars).
+# A repeater channel is `withinRegulation` when its output AND input lie in the tx / rx range of one row with the
+# same shift. Bands without rows here (10 m, 6 m) have no regulated repeater ranges.
+source: ratel-pravilnik-ars
+pages: [4, 5]
+ranges:
+  - {band: 2m, kind: analog, rx_hz: [144975000, 145194000], tx_hz: [145575000, 145793500], raster_hz: 12500}
+  - {band: 70cm, kind: analog, rx_hz: [431625000, 431975000], tx_hz: [430025000, 430375000], raster_hz: 12500}
+  - {band: 70cm, kind: analog, rx_hz: [432600000, 432987500], tx_hz: [434600000, 434987500], raster_hz: 12500}
+  - {band: 70cm, kind: analog, rx_hz: [433000000, 433375000], tx_hz: [434600000, 434975000], raster_hz: 12500}
+  - {band: 70cm, kind: analog, rx_hz: [431050000, 431825000], tx_hz: [438650000, 439425000], raster_hz: 12500}
+  - {band: 23cm, kind: analog+digital, rx_hz: [1270025000, 1270700000], tx_hz: [1242025000, 1242700000], raster_hz: 25000}
+  - {band: 23cm, kind: analog+digital, rx_hz: [1293150000, 1294350000], tx_hz: [1258150000, 1259350000], raster_hz: 25000}
+  - {band: 23cm, kind: analog+digital, rx_hz: [1291000000, 1291475000], tx_hz: [1297000000, 1297475000], raster_hz: 25000}
+  - {band: 70cm, kind: digital, rx_hz: [430600000, 430925000], tx_hz: [438200000, 438525000], raster_hz: 12500}
+# digital simplex frequencies named in Table 3
+simplex:
+  - {band: 2m, freq_hz: 144800000, label: APRS}
+  - {band: 70cm, freq_hz: 432500000, label: APRS}

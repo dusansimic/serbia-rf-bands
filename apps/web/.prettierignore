@@ -1,0 +1,7 @@
+dist
+node_modules
+playwright-report
+test-results
+pnpm-lock.yaml
+src/data/types.gen.ts
+public/data

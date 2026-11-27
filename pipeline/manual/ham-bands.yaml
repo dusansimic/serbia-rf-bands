@@ -1,0 +1,1783 @@
+# Amateur band data, hand-transcribed from the documents named in `source` (page = 1-based PDF page).
+# rights   : RATEL Pravilnik 82/24 Table 2 (licence-class power limits; notes refer to ratel_table2_notes)
+# segments : mode segments (IARU R1 plans, directly or via the SRS translations); 70 cm segments here come from the SRS
+#            UHF plan and are used only where SRS Prilog 7 is silent (precedence: Prilog 7 > UHF band plan)
+# spots    : calling frequencies, centres of activity, beacons
+# power_w only lists the classes that hold rights in that sub-range.
+ratel_table2_notes:
+  1: Max power is EIRP.
+  2: Use only where consistent with the Plan namene (national allocation table, Sl. glasnik RS 9/24).
+  3: 'ERP per national footnote SRB18: max 10 W ERP in urban areas, 100 W ERP outside urban areas.'
+  4: Band (also) allocated to the amateur-satellite service per Plan namene, according to licence class.
+  5: 'ISM band: amateur service must accept harmful interference from ISM applications.'
+  6: Listed powers are maxima; the amateur unions may agree further power limits.
+bands:
+- id: 2200m
+  label: 135 kHz
+  name: 2200 m
+  rights:
+  - low_hz: 135700
+    high_hz: 137800
+    status: secondary
+    power_w: {A: 1}
+    power_ref: EIRP
+    notes: [1]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 135700
+    high_hz: 137800
+    max_bw_hz: 200
+    modes: [cw, narrow]
+    usage: CW, QRSS and narrow band digital modes
+    source: iaru-r1-hf-2020
+    page: 1
+  spots: []
+- id: 630m
+  label: 472 kHz
+  name: 630 m
+  rights:
+  - low_hz: 472000
+    high_hz: 479000
+    status: secondary
+    power_w: {A: 1}
+    power_ref: EIRP
+    notes: [1, 2]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 472000
+    high_hz: 475000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 475000
+    high_hz: 479000
+    modes: [narrow, cw, digital]
+    usage: 'Narrow band modes: CW, digimodes (max bw not specified, 500 Hz recommended)'
+    source: iaru-r1-hf-2020
+    page: 1
+  spots: []
+- id: 160m
+  label: 1.8 MHz
+  name: 160 m
+  rights:
+  - low_hz: 1810000
+    high_hz: 1850000
+    status: primary
+    power_w: {A: 1000}
+    power_ref: PEP
+    notes: []
+    source: ratel-pravilnik-ars
+    page: 3
+  - low_hz: 1850000
+    high_hz: 2000000
+    status: secondary
+    power_w: {A: 1000}
+    power_ref: PEP
+    notes: []
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 1810000
+    high_hz: 1838000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 1838000
+    high_hz: 1840000
+    max_bw_hz: 500
+    modes: [narrow]
+    usage: Narrow band modes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 1840000
+    high_hz: 1843000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes; digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 1843000
+    high_hz: 2000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes (lowest LSB dial setting 1843 kHz)
+    source: iaru-r1-hf-2020
+    page: 1
+  spots:
+  - {freq_hz: 1836000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+- id: 80m
+  label: 3.5 MHz
+  name: 80 m
+  rights:
+  - low_hz: 3500000
+    high_hz: 3800000
+    status: primary
+    power_w: {A: 1500, B: 100, C: 100}
+    power_ref: PEP
+    notes: []
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 3500000
+    high_hz: 3510000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW; priority for intercontinental operation
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3510000
+    high_hz: 3560000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW; CW contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3560000
+    high_hz: 3570000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3570000
+    high_hz: 3580000
+    max_bw_hz: 200
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3580000
+    high_hz: 3590000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3590000
+    high_hz: 3600000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3600000
+    high_hz: 3620000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3600000
+    high_hz: 3650000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred (overlaps 3600-3620)
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3650000
+    high_hz: 3700000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3700000
+    high_hz: 3775000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 3775000
+    high_hz: 3800000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred, priority intercontinental
+    source: iaru-r1-hf-2020
+    page: 1
+  spots:
+  - {freq_hz: 3555000, label: CW QRS, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 3560000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 3630000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 3690000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 3735000, label: Image, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 3760000, label: R1 Emergency, kind: other, source: iaru-r1-hf-2020, page: 1}
+- id: 60m
+  label: 5 MHz
+  name: 60 m
+  rights:
+  - low_hz: 5351500
+    high_hz: 5366500
+    status: secondary
+    power_w: {A: 15}
+    power_ref: EIRP
+    notes: [1, 2]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 5351500
+    high_hz: 5354000
+    max_bw_hz: 200
+    modes: [cw, narrow]
+    usage: CW, narrow band modes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 5354000
+    high_hz: 5366000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes; USB recommended for voice (highest USB dial 5363 kHz)
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 5366000
+    high_hz: 5366500
+    max_bw_hz: 20
+    modes: [narrow]
+    usage: Weak signal narrow band modes
+    source: iaru-r1-hf-2020
+    page: 1
+  spots: []
+- id: 40m
+  label: 7 MHz
+  name: 40 m
+  rights:
+  - low_hz: 7000000
+    high_hz: 7100000
+    status: primary
+    power_w: {A: 1500, B: 100, C: 100}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  - low_hz: 7100000
+    high_hz: 7200000
+    status: primary
+    power_w: {A: 1500, B: 100, C: 100}
+    power_ref: PEP
+    notes: []
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 7000000
+    high_hz: 7040000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7040000
+    high_hz: 7047000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7047000
+    high_hz: 7050000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7050000
+    high_hz: 7053000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7053000
+    high_hz: 7060000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes (lowest LSB dial 7053 kHz)
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7060000
+    high_hz: 7100000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7100000
+    high_hz: 7130000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7130000
+    high_hz: 7175000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 7175000
+    high_hz: 7200000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred, priority intercontinental
+    source: iaru-r1-hf-2020
+    page: 1
+  spots:
+  - {freq_hz: 7030000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 7070000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 7090000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 7110000, label: R1 Emergency, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 7165000, label: Image, kind: other, source: iaru-r1-hf-2020, page: 1}
+- id: 30m
+  label: 10 MHz
+  name: 30 m
+  rights:
+  - low_hz: 10100000
+    high_hz: 10150000
+    status: secondary
+    power_w: {A: 300}
+    power_ref: PEP
+    notes: []
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 10100000
+    high_hz: 10130000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 10130000
+    high_hz: 10150000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  spots:
+  - {freq_hz: 10116000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+- id: 20m
+  label: 14 MHz
+  name: 20 m
+  rights:
+  - low_hz: 14000000
+    high_hz: 14350000
+    status: primary
+    power_w: {A: 1500, B: 100}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 14000000
+    high_hz: 14060000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW; CW contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14060000
+    high_hz: 14070000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14070000
+    high_hz: 14089000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14089000
+    high_hz: 14099000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14099000
+    high_hz: 14101000
+    modes: [beacon]
+    usage: IBP beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14101000
+    high_hz: 14112000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14112000
+    high_hz: 14125000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14125000
+    high_hz: 14300000
+    max_bw_hz: 2700
+    modes: [all, ssb]
+    usage: All modes; SSB contest preferred
+    source: iaru-r1-hf-2020
+    page: 1
+  - low_hz: 14300000
+    high_hz: 14350000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 1
+  spots:
+  - {freq_hz: 14055000, label: CW QRS, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14060000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14130000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14195000, label: DXpedition priority (±5 kHz), kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14230000, label: Image, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14285000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 1}
+  - {freq_hz: 14300000, label: Global Emergency, kind: other, source: iaru-r1-hf-2020, page: 1}
+- id: 17m
+  label: 18 MHz
+  name: 17 m
+  rights:
+  - low_hz: 18068000
+    high_hz: 18168000
+    status: primary
+    power_w: {A: 1500}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 18068000
+    high_hz: 18095000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 18095000
+    high_hz: 18105000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 18105000
+    high_hz: 18109000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 18109000
+    high_hz: 18111000
+    modes: [beacon]
+    usage: IBP beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 18111000
+    high_hz: 18120000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 18120000
+    high_hz: 18168000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 2
+  spots:
+  - {freq_hz: 18086000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 18130000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 18150000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 18160000, label: Emergency, kind: other, source: iaru-r1-hf-2020, page: 2}
+- id: 15m
+  label: 21 MHz
+  name: 15 m
+  rights:
+  - low_hz: 21000000
+    high_hz: 21450000
+    status: primary
+    power_w: {A: 1500, B: 100}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 21000000
+    high_hz: 21070000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21070000
+    high_hz: 21090000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21090000
+    high_hz: 21110000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21110000
+    high_hz: 21120000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes (not SSB) - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21120000
+    high_hz: 21149000
+    max_bw_hz: 500
+    modes: [narrow]
+    usage: Narrow band modes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21149000
+    high_hz: 21151000
+    modes: [beacon]
+    usage: IBP beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 21151000
+    high_hz: 21450000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 2
+  spots:
+  - {freq_hz: 21055000, label: CW QRS, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 21060000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 21180000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 21285000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 21340000, label: Image, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 21360000, label: Global Emergency, kind: other, source: iaru-r1-hf-2020, page: 2}
+- id: 12m
+  label: 24 MHz
+  name: 12 m
+  rights:
+  - low_hz: 24890000
+    high_hz: 24990000
+    status: primary
+    power_w: {A: 1500}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 24890000
+    high_hz: 24915000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 24915000
+    high_hz: 24925000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 24925000
+    high_hz: 24929000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 24929000
+    high_hz: 24931000
+    modes: [beacon]
+    usage: IBP beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 24931000
+    high_hz: 24940000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 24940000
+    high_hz: 24990000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 2
+  spots:
+  - {freq_hz: 24906000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 24950000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 24960000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 2}
+- id: 10m
+  label: 28 MHz
+  name: 10 m
+  rights:
+  - low_hz: 28000000
+    high_hz: 29700000
+    status: primary
+    power_w: {A: 1500, B: 100}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 28000000
+    high_hz: 28070000
+    max_bw_hz: 200
+    modes: [cw]
+    usage: CW
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28070000
+    high_hz: 28120000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band modes - digimodes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28120000
+    high_hz: 28150000
+    max_bw_hz: 500
+    modes: [narrow, digital]
+    usage: Narrow band - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28150000
+    high_hz: 28190000
+    max_bw_hz: 500
+    modes: [narrow]
+    usage: Narrow band modes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28190000
+    high_hz: 28199000
+    modes: [beacon]
+    usage: IBP regional time-shared beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28199000
+    high_hz: 28201000
+    modes: [beacon]
+    usage: IBP worldwide time-shared beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28201000
+    high_hz: 28225000
+    modes: [beacon]
+    usage: IBP continuous-duty beacons exclusively
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28225000
+    high_hz: 28300000
+    max_bw_hz: 2700
+    modes: [all, beacon]
+    usage: All modes - beacons
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28300000
+    high_hz: 28320000
+    max_bw_hz: 2700
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 28320000
+    high_hz: 29000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29000000
+    high_hz: 29100000
+    modes: [all]
+    usage: All modes (bandwidth unrestricted since 2020; SRS 2016 copy says 6000 Hz)
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29100000
+    high_hz: 29200000
+    modes: [all, fm]
+    usage: All modes - FM simplex, 10 kHz channels
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29200000
+    high_hz: 29300000
+    modes: [all, digital]
+    usage: All modes - digimodes, unattended data stations
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29300000
+    high_hz: 29510000
+    modes: [satellite]
+    usage: Satellite links
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29510000
+    high_hz: 29520000
+    modes: [guard]
+    usage: Guard channel
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29520000
+    high_hz: 29590000
+    max_bw_hz: 6000
+    modes: [fm, repeater_input]
+    usage: FM repeater input RH1-RH8
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29600000
+    high_hz: 29600000
+    max_bw_hz: 6000
+    modes: [fm]
+    usage: FM calling channel
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29610000
+    high_hz: 29610000
+    max_bw_hz: 6000
+    modes: [fm]
+    usage: FM simplex repeater (parrot, input+output)
+    source: iaru-r1-hf-2020
+    page: 2
+  - low_hz: 29620000
+    high_hz: 29700000
+    max_bw_hz: 6000
+    modes: [fm, repeater_output]
+    usage: FM repeater output RH1-RH8
+    source: iaru-r1-hf-2020
+    page: 2
+  spots:
+  - {freq_hz: 28055000, label: CW QRS, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 28060000, label: CW QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 28330000, label: Digital Voice, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 28360000, label: SSB QRP, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 28680000, label: Image, kind: other, source: iaru-r1-hf-2020, page: 2}
+  - {freq_hz: 29600000, label: FM calling, kind: calling, source: iaru-r1-hf-2020, page: 2}
+- id: 6m
+  label: 50 MHz
+  name: 6 m
+  rights:
+  - low_hz: 50000000
+    high_hz: 52000000
+    status: secondary
+    power_w: {A: 100}
+    power_ref: ERP
+    notes: [3]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 50000000
+    high_hz: 50100000
+    max_bw_hz: 500
+    modes: [cw, beacon]
+    usage: Telegraphy; 50.000-50.030 coordinated beacon project (R1/R2/R3)
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50100000
+    high_hz: 50200000
+    max_bw_hz: 2700
+    modes: [ssb, cw]
+    usage: SSB & telegraphy; 50.100-50.130 intercontinental
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50200000
+    high_hz: 50300000
+    max_bw_hz: 2700
+    modes: [ssb, cw]
+    usage: SSB & telegraphy, general usage
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50300000
+    high_hz: 50400000
+    max_bw_hz: 2700
+    modes: [narrow, mgm]
+    usage: Narrow band modes, MGM
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50400000
+    high_hz: 50500000
+    max_bw_hz: 1000
+    modes: [mgm, cw, beacon]
+    usage: MGM & telegraphy, beacons exclusive
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50500000
+    high_hz: 50700000
+    modes: [all]
+    usage: All modes (SSTV, RTTY, digital comms, FM/DV internet gateways)
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50700000
+    high_hz: 50900000
+    max_bw_hz: 12000
+    modes: [fm, dv, repeater_output]
+    usage: FM/DV repeater outputs 50.710-50.890 (-500 kHz option)
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 50900000
+    high_hz: 51200000
+    modes: [all]
+    usage: All modes; wideband digital experiments
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 51200000
+    high_hz: 51400000
+    max_bw_hz: 12000
+    modes: [fm, dv, repeater_input]
+    usage: FM/DV repeater inputs 51.210-51.390
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 51400000
+    high_hz: 52000000
+    modes: [all, fm]
+    usage: All modes; 51.410-51.590 FM/DV simplex; 51.810-51.990 repeater outputs (+600 kHz option)
+    source: srs-vhf-bandplan
+    page: 1
+  spots:
+  - {freq_hz: 50050000, label: CW, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50090000, label: CW intercontinental, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50110000, label: Intercontinental DX calling (not for intra-EU), kind: other, source: iaru-r1-vhf-handbook, page: 37}
+  - {freq_hz: 50150000, label: SSB, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50285000, label: Crossband, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50305000, label: PSK, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50401000, label: WSPR beacons (±500 Hz), kind: beacon, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50510000, label: SSTV, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50550000, label: Image working, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50600000, label: RTTY (FSK), kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 50630000, label: DV calling, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 51510000, label: FM calling (F51), kind: calling, source: srs-vhf-bandplan, page: 1}
+- id: 4m
+  label: 70 MHz
+  name: 4 m
+  rights:
+  - low_hz: 69900000
+    high_hz: 70500000
+    status: secondary
+    power_w: {A: 10}
+    power_ref: PEP
+    notes: [2]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 70000000
+    high_hz: 70090000
+    max_bw_hz: 1000
+    modes: [mgm, cw, beacon]
+    usage: MGM & telegraphy; coordinated beacons
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 70090000
+    high_hz: 70100000
+    max_bw_hz: 1000
+    modes: [mgm, cw, beacon]
+    usage: Temporary/personal beacons (70.091 WSPR)
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 70100000
+    high_hz: 70250000
+    max_bw_hz: 2700
+    modes: [ssb, cw, mgm]
+    usage: SSB, telegraphy, MGM
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 70250000
+    high_hz: 70294000
+    max_bw_hz: 12000
+    modes: [am, fm]
+    usage: AM, FM
+    source: srs-vhf-bandplan
+    page: 1
+  - low_hz: 70294000
+    high_hz: 70500000
+    max_bw_hz: 12000
+    modes: [fm]
+    usage: FM channels, 12.5 kHz spacing
+    source: srs-vhf-bandplan
+    page: 1
+  spots:
+  - {freq_hz: 70185000, label: Crossband, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 70200000, label: CW/SSB calling, kind: calling, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 70250000, label: MS, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 70260000, label: AM/FM calling, kind: calling, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 70270000, label: MGM, kind: other, source: srs-vhf-bandplan, page: 1}
+  - {freq_hz: 70450000, label: FM calling, kind: calling, source: srs-vhf-bandplan, page: 1}
+  note: RATEL allows 69.9-70.5 MHz; IARU plan only covers 70.0-70.5 MHz.
+- id: 2m
+  label: 144 MHz
+  name: 2 m
+  rights:
+  - low_hz: 144000000
+    high_hz: 146000000
+    status: primary
+    power_w: {A: 1500, B: 75, C: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 144000000
+    high_hz: 144025000
+    max_bw_hz: 2700
+    modes: [all, satellite]
+    usage: All modes - satellite downlink only
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144025000
+    high_hz: 144100000
+    max_bw_hz: 500
+    modes: [cw]
+    usage: Telegraphy (144.050 calling, 144.100 random MS)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144100000
+    high_hz: 144150000
+    max_bw_hz: 500
+    modes: [mgm, cw]
+    usage: MGM & telegraphy; 144.110-144.160 CW & MGM EME
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144150000
+    high_hz: 144400000
+    max_bw_hz: 2700
+    modes: [ssb, cw, mgm]
+    usage: SSB, telegraphy, MGM (144.195-144.205 random MS SSB)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144400000
+    high_hz: 144490000
+    max_bw_hz: 500
+    modes: [mgm, cw, beacon]
+    usage: MGM & telegraphy - beacons only
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144491000
+    high_hz: 144493000
+    max_bw_hz: 500
+    modes: [mgm]
+    usage: Personal weak-signal MGM beacons, experimental MGM
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144500000
+    high_hz: 144794000
+    max_bw_hz: 20000
+    modes: [all]
+    usage: All modes (no unmanned stations except linear transponders/ARDF)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144794000
+    high_hz: 144962500
+    max_bw_hz: 12000
+    modes: [mgm, digital]
+    usage: MGM / digital communications (APRS, DV internet gateways)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 144975000
+    high_hz: 145194000
+    max_bw_hz: 12000
+    modes: [fm, dv, repeater_input]
+    usage: FM/DV repeater inputs only
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 145194000
+    high_hz: 145206000
+    max_bw_hz: 12000
+    modes: [fm, dv, space]
+    usage: FM/DV space communication (145.200 = V16)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 145206000
+    high_hz: 145562500
+    max_bw_hz: 12000
+    modes: [fm, dv, simplex]
+    usage: FM/DV simplex (incl. internet voice gateways)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 145575000
+    high_hz: 145793500
+    max_bw_hz: 12000
+    modes: [fm, dv, repeater_output]
+    usage: FM/DV repeater outputs only
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 145794000
+    high_hz: 145806000
+    max_bw_hz: 12000
+    modes: [fm, dv, space]
+    usage: FM/DV space communication (145.800 = V64)
+    source: srs-vhf-bandplan
+    page: 2
+  - low_hz: 145806000
+    high_hz: 146000000
+    max_bw_hz: 12000
+    modes: [all, satellite]
+    usage: All modes - satellites only
+    source: srs-vhf-bandplan
+    page: 2
+  spots:
+  - {freq_hz: 144050000, label: CW calling, kind: calling, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 144300000, label: SSB centre of activity, kind: calling, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 144500000, label: 'Image (SSTV, Fax)', kind: other, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 144600000, label: 'Data (MGM, RTTY)', kind: other, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 144750000, label: ATV talk-back, kind: other, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 144800000, label: APRS, kind: aprs, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 145375000, label: DV calling (V30), kind: calling, source: srs-vhf-bandplan, page: 2}
+  - {freq_hz: 145500000, label: FM calling (V40), kind: calling, source: srs-vhf-bandplan, page: 2}
+- id: 70cm
+  label: 432 MHz
+  name: 70 cm
+  rights:
+  - low_hz: 430000000
+    high_hz: 432000000
+    status: primary
+    power_w: {A: 1500, B: 50, C: 50}
+    power_ref: PEP
+    notes: [2]
+    source: ratel-pravilnik-ars
+    page: 3
+  - low_hz: 432000000
+    high_hz: 438000000
+    status: primary
+    power_w: {A: 1500, B: 75, C: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  - low_hz: 438000000
+    high_hz: 440000000
+    status: primary
+    power_w: {A: 1500, B: 50, C: 50}
+    power_ref: PEP
+    notes: [2]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 430000000
+    high_hz: 432000000
+    max_bw_hz: 20000
+    modes: [all]
+    usage: 'All modes; sub-regional (national) planning: 430.025-430.375 RPT out (+1.6), 430.400-430.575 digital links, 430.600-430.925 digital RPT, 430.925-431.025 multimode, 431.050-431.825 RPT in (-7.6),
+      431.625-431.975 RPT in (+1.6)'
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 432000000
+    high_hz: 432100000
+    max_bw_hz: 500
+    modes: [mgm, cw]
+    usage: MGM & telegraphy (432.050 CW)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 432100000
+    high_hz: 432400000
+    max_bw_hz: 2700
+    modes: [mgm, cw, ssb]
+    usage: MGM, telegraphy, SSB (432.200 SSB, 432.350 µW talkback, 432.370 MS)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 432400000
+    high_hz: 432490000
+    max_bw_hz: 500
+    modes: [mgm, cw, beacon]
+    usage: Beacons only
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 432491000
+    high_hz: 432493000
+    max_bw_hz: 500
+    modes: [mgm]
+    usage: Experimental MGM (SRS copy misprints as 432.191-432.193)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 432500000
+    high_hz: 433000000
+    max_bw_hz: 12000
+    modes: [all]
+    usage: All modes; 432.500 APRS; 432.600-432.9875 R1 repeater inputs (25 kHz, 2 MHz shift)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 433000000
+    high_hz: 433375000
+    max_bw_hz: 12000
+    modes: [fm, dv, repeater_input]
+    usage: FM/DV repeater inputs (1.6 MHz shift; SRS RU368-RU399)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 433400000
+    high_hz: 433575000
+    max_bw_hz: 12000
+    modes: [fm, dv, simplex]
+    usage: FM/DV simplex (433.400 SSTV, 433.450 DV calling, 433.500 FM calling)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 433600000
+    high_hz: 434000000
+    modes: [all, digital]
+    usage: All modes; 433.625-433.775 digital comms; 434.000 digital experiments centre
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 434000000
+    high_hz: 434594000
+    max_bw_hz: 12000
+    modes: [all, atv, digital]
+    usage: All modes / ATV; 434.450-434.575 digital comms (SRS copy has range typo 434,000-433,594)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 434594000
+    high_hz: 434981000
+    max_bw_hz: 12000
+    modes: [all, repeater_output]
+    usage: Repeater outputs 434.600-434.9875 (1.6/2 MHz shift) (SRS copy typo 433,594-433,981)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 435000000
+    high_hz: 436000000
+    modes: [satellite]
+    usage: Satellite service
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 436000000
+    high_hz: 438000000
+    modes: [satellite, datv]
+    usage: Satellite service & DATV/data (437.000 DATV centre)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 438000000
+    high_hz: 440000000
+    modes: [all, digital, repeater_output]
+    usage: All modes; 438.025-438.175 digital; 438.200-438.525 digital RPT; 438.550-438.625 multimode; 438.650-439.425 RPT out (-7.6); 439.800-439.975 digital links
+    source: srs-uhf-bandplan
+    page: 1
+  spots:
+  - {freq_hz: 432050000, label: CW centre, kind: other, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 432200000, label: SSB centre, kind: calling, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 432350000, label: Microwave talkback, kind: other, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 432370000, label: Meteor scatter, kind: other, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 432500000, label: APRS, kind: aprs, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 433400000, label: SSTV (FM/AFSK), kind: other, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 433450000, label: DV calling, kind: calling, source: srs-uhf-bandplan, page: 1}
+  - {freq_hz: 433500000, label: FM calling (U280 / old SU20), kind: calling, source: srs-uhf-bandplan, page: 1}
+- id: 23cm
+  label: 1.2 GHz
+  name: 23 cm
+  rights:
+  - low_hz: 1240000000
+    high_hz: 1300000000
+    status: secondary
+    power_w: {A: 300}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 1240000000
+    high_hz: 1240500000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes - reserved for future
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1240500000
+    high_hz: 1240750000
+    max_bw_hz: 500
+    modes: [mgm, cw, beacon]
+    usage: Beacons (reserved for future)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1240750000
+    high_hz: 1241000000
+    max_bw_hz: 20000
+    modes: [fm, dv]
+    usage: FM/DV - reserved for future
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1241000000
+    high_hz: 1243250000
+    max_bw_hz: 20000
+    modes: [all, repeater_output, digital]
+    usage: All modes; 1242.025-1242.250 & 1242.275-1242.700 RPT out; 1242.725-1243.250 digital
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1243250000
+    high_hz: 1260000000
+    modes: [atv]
+    usage: (D)ATV; 1258.150-1259.350 RPT out
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1260000000
+    high_hz: 1270000000
+    modes: [satellite]
+    usage: Satellite service
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1270000000
+    high_hz: 1272000000
+    max_bw_hz: 20000
+    modes: [all, repeater_input, digital]
+    usage: All modes; 1270.025-1270.700 RPT in; 1270.725-1271.250 digital
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1272000000
+    high_hz: 1290994000
+    modes: [atv]
+    usage: (D)ATV
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1290994000
+    high_hz: 1291481000
+    max_bw_hz: 20000
+    modes: [fm, dv, repeater_input]
+    usage: FM/DV repeater inputs, 25 kHz (RM0-RM19)
+    source: srs-uhf-bandplan
+    page: 1
+  - low_hz: 1291494000
+    high_hz: 1296000000
+    modes: [all, repeater_input]
+    usage: All modes; 1293.150-1294.350 RPT in R20-R68
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1296000000
+    high_hz: 1296150000
+    max_bw_hz: 500
+    modes: [mgm, cw]
+    usage: MGM & telegraphy (1296.000-1296.025 EME, 1296.138 PSK31)
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1296150000
+    high_hz: 1296800000
+    max_bw_hz: 2700
+    modes: [mgm, cw, ssb]
+    usage: MGM, telegraphy, SSB (1296.200 NB centre; linear transponders; 1296.750-800 local beacons)
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1296800000
+    high_hz: 1296994000
+    max_bw_hz: 500
+    modes: [mgm, cw, beacon]
+    usage: Beacons only
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1296994000
+    high_hz: 1297481000
+    max_bw_hz: 20000
+    modes: [fm, dv, repeater_output]
+    usage: FM/DV repeater outputs, 25 kHz (RM0-RM19)
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1297494000
+    high_hz: 1297981000
+    max_bw_hz: 20000
+    modes: [fm, dv, simplex]
+    usage: FM/DV simplex SM20-SM39 (1297.500 FM centre, 1297.725 DV calling, 1297.900-975 FM internet gateways)
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1298000000
+    high_hz: 1299000000
+    max_bw_hz: 20000
+    modes: [all]
+    usage: General mixed analog/digital, 25 kHz channels RS1-RS39
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1299000000
+    high_hz: 1299750000
+    max_bw_hz: 150000
+    modes: [all, digital]
+    usage: 5 x 150 kHz high-speed DD channels (centres 1299.075/.225/.375/.525/.675)
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 1299750000
+    high_hz: 1300000000
+    max_bw_hz: 20000
+    modes: [all, fm, dv]
+    usage: 8 x 25 kHz channels for FM/DV (1299.775-1299.975)
+    source: srs-uhf-bandplan
+    page: 2
+  spots:
+  - {freq_hz: 1296200000, label: Narrow band centre, kind: calling, source: srs-uhf-bandplan, page: 2}
+  - {freq_hz: 1297500000, label: FM centre of activity (SM20), kind: calling, source: srs-uhf-bandplan, page: 2}
+  - {freq_hz: 1297725000, label: DV calling, kind: calling, source: srs-uhf-bandplan, page: 2}
+  note: IARU R1 23 cm plan revision was proposed for the 2026 General Conference (Vienna) - re-check adoption.
+- id: 13cm
+  label: 2.3 GHz
+  name: 13 cm
+  rights:
+  - low_hz: 2300000000
+    high_hz: 2450000000
+    status: secondary
+    power_w: {A: 300}
+    power_ref: PEP
+    notes: [4, 5]
+    source: ratel-pravilnik-ars
+    page: 3
+  segments:
+  - low_hz: 2300000000
+    high_hz: 2320000000
+    max_bw_hz: 20000
+    modes: [all]
+    usage: All modes; 2304-2306 / 2308-2310 NB where 2320-2322 unavailable
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 2320000000
+    high_hz: 2320800000
+    modes: [all]
+    usage: All modes; 2320.000-.025 EME; 2320.200 SSB; 2320.750-.800 local beacons
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 2320800000
+    high_hz: 2321000000
+    modes: [mgm, cw, beacon]
+    usage: Beacons only
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 2321000000
+    high_hz: 2322000000
+    max_bw_hz: 20000
+    modes: [fm, dv]
+    usage: FM/DV simplex & repeaters
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 2322000000
+    high_hz: 2400000000
+    modes: [all, atv, digital]
+    usage: All modes; 2322-2355 ATV, 2355-2365 digital, 2365-2370 repeaters, 2370-2392 ATV, 2392-2400 digital
+    source: srs-uhf-bandplan
+    page: 2
+  - low_hz: 2400000000
+    high_hz: 2450000000
+    modes: [satellite]
+    usage: Satellite service; 2427-2443 ATV if no satellite use
+    source: srs-uhf-bandplan
+    page: 2
+  spots:
+  - {freq_hz: 2320200000, label: SSB centre, kind: calling, source: srs-uhf-bandplan, page: 2}
+- id: 6cm
+  label: 5 GHz
+  name: 6 cm
+  rights:
+  - low_hz: 5650000000
+    high_hz: 5850000000
+    status: secondary
+    power_w: {A: 300}
+    power_ref: PEP
+    notes: [4, 5]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 5650000000
+    high_hz: 5668000000
+    modes: [satellite]
+    usage: Satellite uplink
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5668000000
+    high_hz: 5670000000
+    max_bw_hz: 2700
+    modes: [all, satellite]
+    usage: Satellite uplink; 5668.200 NB centre
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5670000000
+    high_hz: 5700000000
+    modes: [mgm]
+    usage: MGM
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5720000000
+    high_hz: 5760000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5760000000
+    high_hz: 5760800000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes; 5760.200 NB centre; 5760.750-.800 local beacons
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5760800000
+    high_hz: 5760990000
+    modes: [mgm, cw, beacon]
+    usage: Beacons only
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5761000000
+    high_hz: 5762000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5762000000
+    high_hz: 5790000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 5790000000
+    high_hz: 5850000000
+    modes: [satellite]
+    usage: Satellite downlink
+    source: iaru-r1-shf-2020
+    page: 1
+  spots: []
+- id: 3cm
+  label: 10 GHz
+  name: 3 cm
+  rights:
+  - low_hz: 10000000000
+    high_hz: 10500000000
+    status: secondary
+    power_w: {A: 150}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 10000000000
+    high_hz: 10150000000
+    modes: [mgm]
+    usage: MGM
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10150000000
+    high_hz: 10250000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10250000000
+    high_hz: 10350000000
+    modes: [mgm]
+    usage: MGM
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10350000000
+    high_hz: 10368000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10368000000
+    high_hz: 10368800000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes; 10368.200 NB centre; 10368.750-.800 local beacons
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10368800000
+    high_hz: 10368990000
+    modes: [beacon]
+    usage: Beacons only
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10369000000
+    high_hz: 10370000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10370000000
+    high_hz: 10450000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 10450000000
+    high_hz: 10500000000
+    modes: [all, satellite]
+    usage: All modes; amateur satellite service; 10450-10452 NB where 10368 unavailable
+    source: iaru-r1-shf-2020
+    page: 1
+  spots:
+  - {freq_hz: 10368200000, label: Narrow band centre, kind: calling, source: iaru-r1-shf-2020, page: 1}
+- id: 1.2cm
+  label: 24 GHz
+  name: 1.2 cm
+  rights:
+  - low_hz: 24000000000
+    high_hz: 24050000000
+    status: primary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4, 5]
+    source: ratel-pravilnik-ars
+    page: 4
+  - low_hz: 24050000000
+    high_hz: 24250000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [5]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 24000000000
+    high_hz: 24048000000
+    modes: [all, satellite]
+    usage: All modes; satellite; 24.025 GHz wideband centre
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 24048000000
+    high_hz: 24048800000
+    max_bw_hz: 2700
+    modes: [all, satellite]
+    usage: NB modes; 24048.200 NB centre; 24048.750-.800 local beacons
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 24048800000
+    high_hz: 24048995000
+    modes: [beacon]
+    usage: Beacons only
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 24049000000
+    high_hz: 24050000000
+    max_bw_hz: 2700
+    modes: [all, satellite]
+    usage: NB modes, satellite
+    source: iaru-r1-shf-2020
+    page: 1
+  - low_hz: 24050000000
+    high_hz: 24250000000
+    modes: [all]
+    usage: All modes
+    source: iaru-r1-shf-2020
+    page: 1
+  spots:
+  - {freq_hz: 24048200000, label: Narrow band centre, kind: calling, source: iaru-r1-shf-2020, page: 1}
+- id: 6mm
+  label: 47 GHz
+  name: 6 mm
+  rights:
+  - low_hz: 47000000000
+    high_hz: 47200000000
+    status: primary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 47000000000
+    high_hz: 47088000000
+    modes: [all]
+    usage: All modes
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 47088000000
+    high_hz: 47090000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes (narrow band)
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 47090000000
+    high_hz: 47200000000
+    modes: [all]
+    usage: All modes
+    source: srs-shf-bandplan
+    page: 1
+  spots: []
+- id: 4mm
+  label: 76 GHz
+  name: 4 mm
+  rights:
+  - low_hz: 75500000000
+    high_hz: 77500000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  - low_hz: 77500000000
+    high_hz: 78000000000
+    status: primary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  - low_hz: 78000000000
+    high_hz: 81500000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 75500000000
+    high_hz: 76000000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes (preferred)
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 76000000000
+    high_hz: 77500000000
+    modes: [all]
+    usage: All modes; 76032.200 NB centre in some countries
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 77500000000
+    high_hz: 77501000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All modes; 77500.200 preferred NB centre outside CEPT
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 77501000000
+    high_hz: 78000000000
+    modes: [all, satellite]
+    usage: All modes; satellite; preferred
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 78000000000
+    high_hz: 81500000000
+    modes: [all]
+    usage: All modes; non-preferred
+    source: srs-shf-bandplan
+    page: 1
+  spots: []
+- id: 2.5mm
+  label: 122 GHz
+  name: 2.5 mm
+  rights:
+  - low_hz: 122250000000
+    high_hz: 123000000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 122250000000
+    high_hz: 122251000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All mode narrow band
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 122251000000
+    high_hz: 123000000000
+    modes: [all]
+    usage: All mode
+    source: srs-shf-bandplan
+    page: 1
+  spots: []
+- id: 2mm
+  label: 134 GHz
+  name: 2 mm
+  rights:
+  - low_hz: 134000000000
+    high_hz: 136000000000
+    status: primary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  - low_hz: 136000000000
+    high_hz: 141000000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 134000000000
+    high_hz: 134928000000
+    modes: [all, satellite]
+    usage: All mode; satellite
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 134928000000
+    high_hz: 134930000000
+    max_bw_hz: 2700
+    modes: [all]
+    usage: All mode; 134.930 GHz NB centre
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 134930000000
+    high_hz: 136000000000
+    modes: [all]
+    usage: All mode
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 136000000000
+    high_hz: 141000000000
+    modes: [all]
+    usage: All mode; non-preferred
+    source: srs-shf-bandplan
+    page: 1
+  spots: []
+- id: 1mm
+  label: 241 GHz
+  name: 1 mm
+  rights:
+  - low_hz: 241000000000
+    high_hz: 248000000000
+    status: secondary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  - low_hz: 248000000000
+    high_hz: 250000000000
+    status: primary
+    power_w: {A: 75}
+    power_ref: PEP
+    notes: [4]
+    source: ratel-pravilnik-ars
+    page: 4
+  segments:
+  - low_hz: 241000000000
+    high_hz: 248000000000
+    modes: [all]
+    usage: All mode; non-preferred
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 248000000000
+    high_hz: 248001000000
+    modes: [all, satellite]
+    usage: All mode; satellite & narrow band
+    source: srs-shf-bandplan
+    page: 1
+  - low_hz: 248001000000
+    high_hz: 250000000000
+    modes: [all]
+    usage: All mode; preferred
+    source: srs-shf-bandplan
+    page: 1
+  spots: []
+# Bands present in the IARU R1 plans but not allocated to the amateur service in Serbia (informational, shown in report.md)
+not_allocated_in_serbia:
+- "3.4 GHz (3400-3410/3475 MHz): in the IARU R1 SHF plan, absent from RATEL Table 2"
+- "52-54 MHz: IARU 6 m plan extends to 54 MHz, Serbia has 50-52 MHz"
+- "8 m (40 MHz)"

@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ranges": {
+      "description": "[lowHz, highHz, dominantGroup, ham] for every allocation row",
+      "items": {
+        "maxItems": 4,
+        "minItems": 4,
+        "type": "array",
+        "items": [
+          {
+            "description": "Frequency or bandwidth in integer hertz",
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "description": "Frequency or bandwidth in integer hertz",
+            "minimum": 0,
+            "type": "integer"
+          },
+          {
+            "enum": [
+              "fixed",
+              "mobile",
+              "broadcasting",
+              "amateur",
+              "radiodetermination",
+              "space",
+              "science",
+              "unallocated"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ranges"
+  ],
+  "title": "OverviewFile",
+  "type": "object"
+}

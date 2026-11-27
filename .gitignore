@@ -1,0 +1,31 @@
+# local-only
+research/
+pipeline/.cache/
+*.pdf
+plan*.html
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# cloudflare
+.wrangler/
+
+# misc
+.DS_Store
+*.log
+.env
+.env.*

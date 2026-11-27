@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Apply persisted theme and language before first paint (default: dark, en).
+      try {
+        var p = JSON.parse(localStorage.getItem("serbia-rf-bands:prefs") || "{}").state || {}
+        var h = document.documentElement
+        var dark =
+          p.theme === "light"
+            ? false
+            : p.theme === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+              : true
+        if (!dark) h.classList.remove("dark")
+        h.style.colorScheme = dark ? "dark" : "light"
+        if (p.language === "sr-Latn") h.lang = "sr-Latn"
+      } catch (e) {}
+    </script>
+    <title>Serbia RF Bands</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

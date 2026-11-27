@@ -1,0 +1,182 @@
+# Source manifest: every document the pipeline consumes. Only sources actually used are listed.
+# `rfdata fetch` downloads each file into pipeline/.cache/ and verifies the sha256 pin; a mismatch is a hard error
+# (the new hash is printed so a human can re-validate the extraction and update the pin).
+#
+#   id         stable id, used in provenance (`prov.source`) of every emitted datum
+#   kind       "pdf" (downloaded file) | "api" (live JSON API, pinned per response, see parts)
+#   local      optional path below research/sources/ with a copy of the file (only used with `fetch --from-research`)
+#   supplies   what the pipeline takes from the source
+#   licence    attribution / licence note, rendered in SOURCES.md and the About page
+
+[[source]]
+id = "ratel-t1"
+kind = "pdf"
+title = { sr = "Plan namene radio-frekvencijskih opsega - Tabela 1, nezvanično prečišćen tekst", en = "Radio-frequency band allocation plan - Table 1, unofficial consolidated text" }
+issuer = "RATEL"
+version = "2025-12-02 (consolidates SG RS 9/2024, 31/2025, 76/2025)"
+url = "https://www.ratel.rs/storage/upload/2025/12/Plan-namene-RF-opsega---Tabela-1---Namena-RF-opsega-u-Republici-Srbiji-(002).pdf"
+sha256 = "18eec6e83a6980f46586e18c555c9e6d0770d47dbbce2db8f96aa1c1aebcec7a"
+local = "ratel/tabela1_preciscen_2025-12.pdf"
+supplies = "All 583 national allocation rows 0 Hz - 3000 GHz: services, applications, conditions, regulations, standards, licensing"
+licence = "Official regulation text (not protected by copyright, Zakon o autorskom i srodnim pravima, Art. 6 - to be verified, issue #5). This PDF is an unofficial consolidated text; only Službeni glasnik RS is binding."
+
+[[source]]
+id = "ratel-uredba"
+kind = "pdf"
+title = { sr = "Uredba o utvrđivanju Plana namene radiofrekvencijskih opsega (Prilog 1 - note)", en = "Decree establishing the radio-frequency band allocation plan (Annex 1 - footnotes)" }
+issuer = "Vlada Republike Srbije / RATEL"
+version = "Službeni glasnik RS 9/2024 (2024-02-05)"
+url = "https://www.ratel.rs/storage/upload/2024/09/Uredba%20o%20utvrdjivanju%20Plana%20namene%20radiofrekvencijskih%20opsega.pdf"
+sha256 = "e26db7b44c956aefcbbcc5e62bc814800a33184f9486dd3814de46f93c60c819"
+local = "ratel/uredba_9-24_base.pdf"
+supplies = "Serbian footnote texts (ITU, ECA and national SRB notes), Annex 1 pages 10-29"
+licence = "Official regulation text (not protected by copyright, issue #5). Only Službeni glasnik RS is binding."
+
+[[source]]
+id = "ratel-am-31"
+kind = "pdf"
+title = { sr = "Uredba o izmenama i dopunama Uredbe o utvrđivanju Plana namene RF opsega", en = "Amendment to the allocation plan decree (SG RS 31/2025)" }
+issuer = "Vlada Republike Srbije / RATEL"
+version = "Službeni glasnik RS 31/2025 (in force 2025-04-12)"
+url = "https://www.ratel.rs/storage/upload/2025/04/Ureda-o-izmenama-i-dopunama-Uredbe-o-utvr%C4%91ivanju-Plana-namene-RF-opsega.pdf"
+sha256 = "444836ac9d48e00978379cbce3977bcb45115dcc36c70e651dfedab10fe2c9e4"
+local = "ratel/uredba_31-25_amend.pdf"
+supplies = "Texts of national notes SRB34AA, SRB89, SRB90 (scanned PDF, texts transcribed by hand into manual/footnotes-amendments.yaml)"
+licence = "Official regulation text (not protected by copyright, issue #5)."
+
+[[source]]
+id = "ratel-am-76"
+kind = "pdf"
+title = { sr = "Uredba o izmeni i dopunama Uredbe o utvrđivanju Plana namene radiofrekvencijskih opsega", en = "Amendment to the allocation plan decree (SG RS 76/2025)" }
+issuer = "Vlada Republike Srbije / RATEL"
+version = "Službeni glasnik RS 76/2025 (in force 2025-09-06)"
+url = "https://www.ratel.rs/storage/upload/2025/09/Uredba-o-izmeni-i-dopunama-Uredbe-o-utvr%C4%91ivanju-Plana-namene-radiofrekvencijskih-opsega.pdf"
+sha256 = "2df3920ad37e3c889f152189b71c2d081c75a6ffbdb9f1c67c2d70adbbf7a291"
+local = "ratel/uredba_76-25_amend.pdf"
+supplies = "Texts of national notes SRB38 (replaced) and SRB38B (new), transcribed by hand into manual/footnotes-amendments.yaml"
+licence = "Official regulation text (not protected by copyright, issue #5)."
+
+[[source]]
+id = "ratel-pravilnik-ars"
+kind = "pdf"
+title = { sr = "Pravilnik o načinu korišćenja radio-stanica od strane radio-amatera", en = "Rulebook on the use of radio stations by radio amateurs" }
+issuer = "RATEL"
+version = "Službeni glasnik RS 82/2024 (published 2024-10-11, in force 2024-10-19)"
+url = "https://yu1srs.org.rs/wp-content/uploads/2024/04/Pravilnik-o-nacinu-koriscenja-ARS-19102024.pdf"
+sha256 = "257583383bd2ec8355873834f7d2dad4a636048ee5cfd3444d8af3fc5b5b37cf"
+local = "srs/pdf/2024_04_Pravilnik-o-nacinu-koriscenja-ARS-19102024.pdf"
+supplies = "26 amateur bands: licence classes A/B/C, maximum power (Table 2), allocation status, repeater frequency ranges (Table 3) used for the withinRegulation flag"
+licence = "Official regulation text (not protected by copyright, issue #5). Copy hosted by SRS; RATEL publishes the same text."
+
+[[source]]
+id = "srs-rpt-2025"
+kind = "pdf"
+title = { sr = "Pravilnik o mreži radio-amaterskih repetitora (Prilog 3-4)", en = "SRS rulebook on the amateur repeater network (Annex 3-4)" }
+issuer = "Savez radio-amatera Srbije (SRS)"
+version = "adopted 2025-03-20"
+url = "https://yu1srs.org.rs/wp-content/uploads/2025/03/Pravilnik-o-mrezi-radio-amaterskih-repetitora-20032025.pdf"
+sha256 = "b3f73452395154fa4bc60ead20a847880002582a28f7ba7797609df8b4e87ed3"
+local = "srs/pdf/2025_03_Pravilnik-o-mrezi-radio-amaterskih-repetitora-20032025.pdf"
+supplies = "2 m repeater channels RV48-RV63 (output/input/shift/CTCSS) and 23 cm repeater channels RM0-RM19 (Prilog 3)"
+licence = "Copyright (c) SRS, no licence published; channel numbers are facts. Credit SRS (issue #5)."
+
+[[source]]
+id = "srs-p7-uhf"
+kind = "pdf"
+title = { sr = "Prilog 7: Raspored kanala na opsegu 0,7 m", en = "Annex 7: channel allocation on the 0.7 m band" }
+issuer = "Savez radio-amatera Srbije (SRS)"
+version = "2025-03-22 (PDF creation date)"
+url = "https://yu1srs.org.rs/wp-content/uploads/2025/03/Prilog-7-UHF-BANDPLAN-RPT.pdf"
+sha256 = "123018a3aa64c124783eaee0069284d5323071005005388e08aa2e347709a366"
+local = "srs/pdf/2025_03_Prilog-7-UHF-BANDPLAN-RPT.pdf"
+supplies = "70 cm: 801 channels U0-U800, repeater pairs RU, segment labels and per-segment power hints (authoritative on 70 cm)"
+licence = "Copyright (c) SRS, no licence published; channel numbers are facts. Credit SRS (issue #5)."
+
+[[source]]
+id = "srs-vhf-bandplan"
+kind = "pdf"
+title = { sr = "IARU R1 VHF band plan (prevod SRS)", en = "IARU Region 1 VHF band plan (SRS translation)" }
+issuer = "Savez radio-amatera Srbije (SRS), translating IARU Region 1"
+version = "valid from December 2020 (VGC Novi Sad); uploaded 2024-02-07"
+url = "https://yu1srs.org.rs/wp-content/uploads/2024/02/VHF-Bandplan.pdf"
+sha256 = "bb1486762979965c300dcb8471281fa7f932f010d0cd1cfefe640b6be413710d"
+local = "srs/pdf/2024_02_VHF-Bandplan.pdf"
+supplies = "4 m and 2 m mode segments, spot frequencies, 2 m channel raster (V-channels derived from it)"
+licence = "Copyright (c) SRS / IARU Region 1, no licence published. Credit SRS and IARU R1 (issue #5)."
+
+[[source]]
+id = "srs-uhf-bandplan"
+kind = "pdf"
+title = { sr = "IARU R1 UHF band plan (prevod SRS)", en = "IARU Region 1 UHF band plan (SRS translation)" }
+issuer = "Savez radio-amatera Srbije (SRS), translating IARU Region 1"
+version = "valid from December 2020 (VGC Novi Sad); uploaded 2024-02-07"
+url = "https://yu1srs.org.rs/wp-content/uploads/2024/02/UHF-Bandplan.pdf"
+sha256 = "06525727a2a5b0c3ea36f57c7fac87d940451e94064b5f535f0e893771cc9771"
+local = "srs/pdf/2024_02_UHF-Bandplan.pdf"
+supplies = "70 cm segments where Prilog 7 is silent, 70 cm spots, 23 cm and 13 cm segments, 23 cm simplex and repeater channels"
+licence = "Copyright (c) SRS / IARU Region 1, no licence published. Credit SRS and IARU R1 (issue #5)."
+
+[[source]]
+id = "srs-shf-bandplan"
+kind = "pdf"
+title = { sr = "IARU R1 uW band plan 47-250 GHz (prevod SRS)", en = "IARU Region 1 microwave band plan 47-250 GHz (SRS translation)" }
+issuer = "Savez radio-amatera Srbije (SRS), translating IARU Region 1"
+version = "valid from December 2020 (VGC Novi Sad); uploaded 2024-02-07"
+url = "https://yu1srs.org.rs/wp-content/uploads/2024/02/SHF-Bandplan.pdf"
+sha256 = "1dc4faedd068a41439ec4d1a722760f4aae1c5129ee3f24316912682aae692ad"
+local = "srs/pdf/2024_02_SHF-Bandplan.pdf"
+supplies = "Mode segments and spots for amateur bands 47-250 GHz"
+licence = "Copyright (c) SRS / IARU Region 1, no licence published. Credit SRS and IARU R1 (issue #5)."
+
+[[source]]
+id = "iaru-r1-hf-2020"
+kind = "pdf"
+title = { sr = "IARU R1 HF band plan", en = "IARU Region 1 HF band plan" }
+issuer = "IARU Region 1"
+version = "effective 2020-10-16 (file dated 2021-06)"
+url = "https://www.iaru-r1.org/wp-content/uploads/2021/06/hf_r1_bandplan.pdf"
+sha256 = "8deb428d565ce79a173d773ff2c0226201c09f0afbb2e46ef1a68729840835cf"
+local = "srs/iaru/iaru_hf_r1_bandplan.pdf"
+supplies = "HF mode segments and spots (135 kHz - 29.7 MHz); 10 m channels RH1-RH8; used instead of the stale 2016 SRS HF plan"
+licence = "IARU Region 1 documents may be copied for non-commercial use with attribution. Credit IARU Region 1."
+
+[[source]]
+id = "iaru-r1-shf-2020"
+kind = "pdf"
+title = { sr = "IARU R1 SHF band plan (3.4-24 GHz)", en = "IARU Region 1 SHF band plan (3.4-24 GHz)" }
+issuer = "IARU Region 1"
+version = "effective December 2020 (VGC Novi Sad)"
+url = "https://www.iaru-r1.org/wp-content/uploads/2020/12/SHF-Bandplan.pdf"
+sha256 = "30963816360d43d67b241eb10de6e4fdf1c06a35ac49a93fba87ae196b02df10"
+local = "srs/iaru/iaru_SHF-Bandplan.pdf"
+supplies = "Mode segments and spots for amateur bands 6 cm - 1.2 cm (5.6-24 GHz)"
+licence = "IARU Region 1 documents may be copied for non-commercial use with attribution. Credit IARU Region 1."
+
+[[source]]
+id = "iaru-r1-vhf-handbook"
+kind = "pdf"
+title = { sr = "IARU R1 VHF Managers Handbook", en = "IARU Region 1 VHF Managers Handbook" }
+issuer = "IARU Region 1"
+version = "10.03 (February 2026)"
+url = "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf"
+sha256 = "147190bd1295cd9050dd735f7d8088f9dbeb1a30c228784fb91b611428caf631"
+local = "srs/iaru/iaru_VHF_Handbook_V10_03_final.pdf"
+supplies = "Gap filler only: 6 m F-channels, 2 m channel numbering (V/RV, legacy S/R names), space-communication channels"
+licence = "IARU Region 1 documents may be copied for non-commercial use with attribution. Credit IARU Region 1."
+
+[[source]]
+id = "efis"
+kind = "api"
+title = { sr = "ECO EFIS - engleski tekstovi nota", en = "ECO EFIS - English footnote texts" }
+issuer = "European Communications Office (ECO) / CEPT"
+version = "live API, list responses pinned 2026-11-27"
+url = "https://efisapi.cept.org"
+supplies = "English texts of ITU Radio Regulations footnotes (5.xxx) and ECA footnotes referenced by the Serbian table"
+licence = "ITU Radio Regulations wording is ITU copyright; shown with attribution and a link. Reconsider before public launch (issue #5)."
+base_url = "https://efisapi.cept.org"
+parts = [
+  { name = "fn-itu", path = "/footnotes/ranges?regionId=2", sha256 = "56a127a79e5cb42d70b1a37d44e3994c906207a43e8d4934e8363ca0099031f2" },
+  { name = "alloc-itu", path = "/allocations/ranges?regionId=2", sha256 = "b359b8dcc62c2bdfe8f70ca669670220415c95ab7d641963f11f9184b3dad914" },
+  { name = "fn-eca", path = "/footnotes/ranges?regionId=1", sha256 = "b3efff27af582ed302832dbe3f56dd7cfa11aeebfa495110eade800a17374e3d" },
+  { name = "alloc-eca", path = "/allocations/ranges?regionId=1", sha256 = "5ec1ed58b1cce19bff6b1fd904d045dfbad4ab579e439c0648183378560b324b" },
+]
