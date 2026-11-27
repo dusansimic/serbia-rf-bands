@@ -1,0 +1,18 @@
+# Footnotes referenced by Table 1 that legitimately lack text in one or both languages (reported as warnings,
+# not errors). A footnote with no text and no entry here is a build error.
+footnotes:
+  SRB74B:
+    reason: Referenced in Table 1 but Annex 1 of SG RS 9/2024 (and its amendments)
+      has no text for it.
+  '5.137':
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
+  '5.218':
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
+  5.218A:
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
+  '5.56':
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
+  '5.90':
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
+  ECA30:
+    reason: Not printed in the Serbian Annex 1; English text from EFIS only.
