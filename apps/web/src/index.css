@@ -128,3 +128,16 @@
     @apply font-sans;
   }
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, #fff);
+    outline-offset: 2px;
+  }
+  :root:not(.dark) {
+    --focus-ring: #000;
+  }
+  html {
+    overflow-wrap: anywhere;
+  }
+}
