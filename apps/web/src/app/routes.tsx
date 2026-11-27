@@ -1,9 +1,5 @@
 import { createBrowserRouter, type RouteObject, type ShouldRevalidateFunction } from "react-router"
 import { aboutLoader, bandLoader, decadeLoader, rangeLoader, rootLoader } from "@/data/loaders"
-import { AboutPage } from "@/features/about/about-page"
-import { BandPage } from "@/features/band/band-page"
-import { DecadePage } from "@/features/decade/decade-page"
-import { RangeSheet } from "@/features/decade/range-sheet"
 import { HomePage } from "@/features/home/home-page"
 import { RootFallback, RootLayout } from "./root-layout"
 import { RouteError } from "./route-error"
@@ -33,18 +29,34 @@ export const routes: RouteObject[] = [
             path: "d/:decade",
             loader: decadeLoader,
             shouldRevalidate: revalidateOnPathChange,
-            element: <DecadePage />,
+            lazy: async () => ({
+              Component: (await import("@/features/decade/decade-page")).DecadePage,
+            }),
             children: [
               {
                 path: "r/:rangeId",
                 loader: rangeLoader,
                 shouldRevalidate: revalidateOnPathChange,
-                element: <RangeSheet />,
+                lazy: async () => ({
+                  Component: (await import("@/features/decade/range-sheet")).RangeSheet,
+                }),
               },
             ],
           },
-          { path: "band/:bandId", loader: bandLoader, element: <BandPage /> },
-          { path: "about", loader: aboutLoader, element: <AboutPage /> },
+          {
+            path: "band/:bandId",
+            loader: bandLoader,
+            lazy: async () => ({
+              Component: (await import("@/features/band/band-page")).BandPage,
+            }),
+          },
+          {
+            path: "about",
+            loader: aboutLoader,
+            lazy: async () => ({
+              Component: (await import("@/features/about/about-page")).AboutPage,
+            }),
+          },
           { path: "*", element: <RouteError notFound /> },
         ],
       },
