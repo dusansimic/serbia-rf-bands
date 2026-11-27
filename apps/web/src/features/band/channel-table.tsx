@@ -9,7 +9,7 @@ import { usePrefs } from "@/store/prefs"
 import { cn } from "cn"
 import { ChannelFlags } from "./channel-flags"
 import { formatShift, type ChannelView } from "./channels"
-import { useIsMobile } from "./use-media"
+import { useIsMobile } from "@/features/shared/use-media-query"
 
 export const VIRTUALIZE_ABOVE = 150
 
@@ -187,9 +187,9 @@ export function ChannelTable({ views, highlightHz, activeId, onActive, pinnedId 
   })
   const rowClass = (id: string) =>
     cn(
-      "border-border/60 hover:bg-muted/40 cursor-pointer border-b px-3 outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white",
+      "border-border/60 hover:bg-muted/40 cursor-pointer border-b px-3 outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-(--focus-ring)",
       activeId === id && "bg-muted/60",
-      nearestId === id && "bg-yellow-300/15 outline-2 outline-yellow-300",
+      nearestId === id && "bg-yellow-300/15 outline-2 outline-yellow-600 dark:outline-yellow-300",
     )
 
   const renderRow = (index: number) => {

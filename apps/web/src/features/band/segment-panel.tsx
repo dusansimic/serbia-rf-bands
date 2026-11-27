@@ -19,7 +19,7 @@ import type { Manifest, Segment } from "@/data/types.gen"
 import { useT } from "@/i18n"
 import { usePrefs } from "@/store/prefs"
 import { FAMILY_COLOR, modeFamily } from "./modes"
-import { useIsMobile } from "./use-media"
+import { useIsMobile } from "@/features/shared/use-media-query"
 
 interface Props {
   segment: Segment | undefined
