@@ -6,6 +6,36 @@ channels, footnotes and frequency search. English and Serbian (Latin script).
 
 Production: <https://serbia-rf-bands.dusansimic.me>
 
+## Features
+
+- Log-scale spectrum overview (3 kHz to 3 THz) on every page, with amateur band ticks and a marker
+  for the searched frequency.
+- Decade views with an allocation bar and ranges table: service group filters, primary-only,
+  ham-only, linear or equal-width scale, applications per row and footnote popovers/drawers.
+- Amateur band pages: mode-coloured segment bar, spots, class rights, channel plans (simplex,
+  repeaters, digital) with RATEL availability flags, virtualised for 70 cm.
+- Command-palette search (see below), English and Serbian (Latin) UI, dark (default), light and
+  system themes. All filter and view state lives in the URL, so back/forward and shared links work;
+  language, theme, ham-only default and scale default are remembered locally.
+
+### Search
+
+Open with `Ctrl+K` / `Cmd+K`, with `/` (when not typing in a field) or by clicking the header search
+box. `Enter` opens the selected result.
+
+| Input                       | Meaning                                                           |
+| --------------------------- | ----------------------------------------------------------------- |
+| `145.500`, `433.5M`, `2.4G` | Frequency. No unit means MHz; suffix `k`, `M`, `G`, optional `Hz` |
+| `7074`, `14200`             | Integer of 1000 or more without a unit is kHz                     |
+| `145`, `433`                | Integer below 1000 without a unit is MHz                          |
+| `2m`, `70cm`, `40 m`        | Amateur band (a lowercase `m` after a number means metres)        |
+| `RV48`, `R0`, `RU2`, `U280` | Channel designator or legacy alias; ambiguous ones list all       |
+| `5.149`, `SRB34AA`, `ECA12` | Footnote (opens the footnote drawer on the current page)          |
+| `HF`, `vhf`, `UHF`          | Decade                                                            |
+
+A frequency inside an amateur band opens the band page with the nearest channel highlighted;
+anything else opens the decade page with the matching row highlighted.
+
 ## Structure
 
 ```
@@ -42,7 +72,7 @@ Checks:
 pnpm lint
 pnpm typecheck
 pnpm test                     # vitest
-pnpm --filter web test:e2e    # Playwright (builds and previews the app)
+pnpm --filter web test:e2e    # Playwright incl. axe accessibility checks (builds and previews)
 pnpm build
 ```
 
