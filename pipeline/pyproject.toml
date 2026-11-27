@@ -1,0 +1,47 @@
+[project]
+name = "rfdata"
+version = "0.1.0"
+description = "Data pipeline for Serbia RF Bands: RATEL allocation table and Serbian amateur band data to static JSON"
+authors = [
+    { name = "Dušan Simić", email = "dusan.simic1810@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "pdfplumber>=0.11.11",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+rfdata = "rfdata.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = [".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]  # E501: the formatter wraps; Cyrillic look-alike letters are the data
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
