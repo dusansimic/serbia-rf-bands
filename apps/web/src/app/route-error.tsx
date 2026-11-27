@@ -17,6 +17,7 @@ export function RouteError({ notFound = false }: { notFound?: boolean }) {
   return (
     <div role="alert" className="space-y-4 py-8">
       <h1 className="text-2xl font-semibold">{is404 ? t.error.notFound : t.error.title}</h1>
+      {is404 && <p className="text-muted-foreground">{t.error.notFoundText}</p>}
       {message && !is404 && <p className="text-muted-foreground">{message}</p>}
       <div className="flex gap-2">
         {!is404 && (

@@ -1,16 +1,24 @@
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { Link, NavLink, Outlet, useNavigation, useParams } from "react-router"
 import { cn } from "cn"
 import { Skeleton } from "@/components/ui/skeleton"
-import { FootnoteParamSheet } from "@/features/footnotes/footnote-param-sheet"
 import { OverviewStrip } from "@/features/overview-strip/overview-strip"
-import { useViewParams } from "@/features/shared/view-params"
+import { SearchTrigger } from "@/features/search/search-trigger"
+import { useSearchShortcuts, useSearchUi } from "@/features/search/search-ui"
+import { hamParamFor, useViewParams } from "@/features/shared/view-params"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { useT } from "@/i18n"
+import { ThemeToggle, useApplyTheme } from "./theme"
 import { LANGUAGES, usePrefs, type Language } from "@/store/prefs"
 
+const SearchDialog = lazy(() => import("@/features/search/search-dialog"))
+const FootnoteParamSheet = lazy(() =>
+  import("@/features/footnotes/footnote-param-sheet").then((m) => ({
+    default: m.FootnoteParamSheet,
+  })),
+)
 const LANGUAGE_LABELS: Record<Language, string> = { en: "EN", "sr-Latn": "SR" }
 
 export function RootLayout() {
@@ -22,6 +30,10 @@ export function RootLayout() {
   const onDecade = useParams().decade !== undefined
   const view = useViewParams()
   const navigation = useNavigation()
+
+  const searchEverOpened = useSearchUi((s) => s.everOpened)
+  useSearchShortcuts()
+  useApplyTheme()
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -41,19 +53,13 @@ export function RootLayout() {
             <Link to="/" className="font-semibold tracking-tight">
               {t.appName}
             </Link>
-            <input
-              type="search"
-              disabled
-              aria-label={t.header.searchLabel}
-              placeholder={t.header.searchPlaceholder}
-              className="border-input bg-background placeholder:text-muted-foreground order-last h-9 min-w-0 flex-1 basis-full rounded-md border px-3 text-sm sm:order-none sm:basis-0"
-            />
+            <SearchTrigger />
             <Toggle
               variant="outline"
               size="sm"
               pressed={onDecade ? view.ham : hamOnly}
               onPressedChange={(v) =>
-                onDecade ? view.update({ ham: v ? "1" : null }) : setHamOnly(v)
+                onDecade ? view.update({ ham: hamParamFor(v, view.prefHam) }) : setHamOnly(v)
               }
               className="ml-auto sm:ml-0"
             >
@@ -75,6 +81,7 @@ export function RootLayout() {
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
+            <ThemeToggle />
           </div>
           <nav className="mx-auto flex max-w-6xl gap-4 px-4 pb-2 text-sm">
             <NavLink to="/" end className="aria-[current=page]:font-semibold">
@@ -97,7 +104,10 @@ export function RootLayout() {
         >
           <Outlet />
         </main>
-        <FootnoteParamSheet />
+        <Suspense fallback={null}>
+          {view.fn && <FootnoteParamSheet />}
+          {searchEverOpened && <SearchDialog />}
+        </Suspense>
         <footer className="text-muted-foreground flex flex-col items-center gap-1 border-t px-4 py-4 text-center text-xs">
           <p>{t.footer.disclaimer}</p>
           <Link
