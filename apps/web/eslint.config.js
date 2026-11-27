@@ -4,7 +4,15 @@ import globals from "globals"
 import tseslint from "typescript-eslint"
 
 export default tseslint.config(
-  { ignores: ["dist", "playwright-report", "test-results", "src/components/ui"] },
+  {
+    ignores: [
+      "dist",
+      "playwright-report",
+      "test-results",
+      "src/components/ui",
+      "src/data/types.gen.ts",
+    ],
+  },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
