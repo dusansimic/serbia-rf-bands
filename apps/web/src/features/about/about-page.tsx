@@ -51,7 +51,7 @@ export function AboutPage() {
                 href={s.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex min-h-8 items-center text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
+                className="inline-flex min-h-8 items-center text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
               >
                 {t.about.openSource} ↗
               </a>
@@ -62,7 +62,7 @@ export function AboutPage() {
           href={SOURCES_MD_URL}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex min-h-8 items-center text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
+          className="inline-flex min-h-8 items-center text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
         >
           {t.about.sourcesMd} ↗
         </a>

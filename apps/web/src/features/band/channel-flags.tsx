@@ -13,14 +13,18 @@ export function ChannelFlags({ view }: { view: ChannelView }) {
         </Badge>
       )}
       {view.status === "unavailable" && (
-        <Badge variant="outline" className="border-red-400/40 text-red-300" data-flag="unavailable">
+        <Badge
+          variant="outline"
+          className="border-red-600/50 text-red-700 dark:border-red-400/40 dark:text-red-300"
+          data-flag="unavailable"
+        >
           {t.bandView.flagUnavailable}
         </Badge>
       )}
       {view.status === "reserved" && (
         <Badge
           variant="outline"
-          className="border-amber-400/40 text-amber-300"
+          className="border-amber-600/50 text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
           data-flag="reserved"
         >
           {t.bandView.flagReserved}

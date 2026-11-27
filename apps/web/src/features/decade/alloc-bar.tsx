@@ -68,9 +68,10 @@ export function AllocBar({
                   data-highlight={r.id === highlightId ? "true" : undefined}
                   onClick={() => void navigate({ pathname: `/d/${decade.id}/r/${r.id}`, search })}
                   className={cn(
-                    "absolute top-0 bottom-0 overflow-hidden shadow-[inset_-1px_0_0_#000] focus-visible:z-20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white",
+                    "absolute top-0 bottom-0 overflow-hidden shadow-[inset_-1px_0_0_#000] focus-visible:z-20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-ring)",
                     dimmedIds.has(r.id) && "opacity-25",
-                    r.id === highlightId && "z-10 outline-2 -outline-offset-2 outline-white",
+                    r.id === highlightId &&
+                      "z-10 outline-2 -outline-offset-2 outline-(--focus-ring)",
                   )}
                   style={{ left: b.left, width: b.width }}
                 >

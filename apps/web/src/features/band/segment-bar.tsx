@@ -72,9 +72,9 @@ export function SegmentBar({ band, activeSegmentId, onSelect, markerHz, link }: 
                 data-segment-id={seg.id}
                 onClick={() => onSelect(seg)}
                 className={cn(
-                  "absolute inset-y-0 min-w-[3px] border-r border-black/70 outline-offset-[-3px] transition-opacity focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-white",
+                  "absolute inset-y-0 min-w-[3px] border-r border-black/70 outline-offset-[-3px] transition-opacity focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-(--focus-ring)",
                   activeSegmentId && !active && "opacity-40",
-                  active && "z-10 outline-2 outline-white",
+                  active && "z-10 outline-2 outline-(--focus-ring)",
                 )}
                 style={{
                   left: `${left}%`,

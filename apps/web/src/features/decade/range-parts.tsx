@@ -21,7 +21,7 @@ export function RangeLink({
     <Link
       to={{ pathname: `/d/${decadeId}/r/${range.id}`, search }}
       title={t.decade.openRange}
-      className="inline-flex min-h-8 items-center font-medium whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
+      className="inline-flex min-h-8 items-center font-medium whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
     >
       {formatRangeHz(range.lowHz, range.highHz)}
     </Link>
@@ -59,7 +59,7 @@ export function BandPlanLink({ range }: { range: AllocationRange }) {
   return (
     <Link
       to={`/band/${range.hamBandId}`}
-      className="inline-flex min-h-8 items-center text-sm font-medium text-amber-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
+      className="inline-flex min-h-8 items-center text-sm font-medium text-amber-700 dark:text-amber-400 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
     >
       {t.decade.openBandPlan}
     </Link>

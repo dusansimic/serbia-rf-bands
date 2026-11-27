@@ -102,7 +102,8 @@ function RangesTable({ decadeId, ranges, highlightId, dimmedIds, search }: ListP
                 className={cn(
                   "align-top",
                   dimmedIds.has(r.id) && "opacity-40",
-                  r.id === highlightId && "bg-white/10 outline-2 -outline-offset-2 outline-white",
+                  r.id === highlightId &&
+                    "bg-foreground/10 outline-2 -outline-offset-2 outline-(--focus-ring)",
                 )}
               >
                 <TableCell
@@ -116,7 +117,7 @@ function RangesTable({ decadeId, ranges, highlightId, dimmedIds, search }: ListP
                       aria-label={expanded ? t.decade.collapse : t.decade.expand}
                       title={t.decade.applicationsCount(apps.length)}
                       onClick={() => row.toggleExpanded()}
-                      className="hover:bg-accent inline-flex size-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-white"
+                      className="hover:bg-accent inline-flex size-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
                     >
                       {expanded ? (
                         <ChevronDownIcon className="size-4" />
@@ -204,7 +205,7 @@ function RangeCard({
       className={cn(
         "bg-card space-y-2 rounded-md border border-l-4 px-3 py-2",
         dimmed && "opacity-40",
-        highlighted && "outline-2 outline-white",
+        highlighted && "outline-2 outline-(--focus-ring)",
       )}
       style={r.ham ? { borderLeftColor: ham } : undefined}
     >
@@ -223,7 +224,7 @@ function RangeCard({
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="hover:bg-accent -ml-2 inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm focus-visible:outline-2 focus-visible:outline-white"
+            className="hover:bg-accent -ml-2 inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-sm focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
           >
             {open ? (
               <ChevronDownIcon className="size-4" />

@@ -80,7 +80,7 @@ function StripSvg() {
         width={width}
         height={HEIGHT}
         viewBox={`0 0 ${width} ${HEIGHT}`}
-        className="absolute inset-0 block"
+        className="text-foreground absolute inset-0 block"
         aria-hidden
         focusable="false"
       >
@@ -100,14 +100,14 @@ function StripSvg() {
           return (
             <g key={d.id}>
               {d.id !== "vlf" && (
-                <line x1={x0} x2={x0} y1={12} y2={38} stroke="#fff" strokeOpacity={0.55} />
+                <line x1={x0} x2={x0} y1={12} y2={38} stroke="currentColor" strokeOpacity={0.55} />
               )}
               <text
                 x={(x0 + x1) / 2}
                 y={10}
                 textAnchor="middle"
                 fontSize={10}
-                fill="#fff"
+                fill="currentColor"
                 fillOpacity={d.id === decadeId ? 1 : 0.65}
                 fontWeight={d.id === decadeId ? 700 : 400}
               >
@@ -144,12 +144,12 @@ function StripSvg() {
               x2={hzToX(f, width)}
               y1={0}
               y2={HEIGHT}
-              stroke="#fff"
+              stroke="currentColor"
               strokeWidth={2}
             />
             <path
               d={`M${hzToX(f, width) - 4} 0 L${hzToX(f, width) + 4} 0 L${hzToX(f, width)} 6 Z`}
-              fill="#fff"
+              fill="currentColor"
             />
           </g>
         )}
@@ -162,7 +162,7 @@ function StripSvg() {
             type="button"
             aria-label={decadeAria(d, lang, t)}
             aria-current={d.id === decadeId ? "true" : undefined}
-            className="absolute top-0 rounded-sm focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+            className="absolute top-0 rounded-sm focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-ring)"
             style={{ left: x0, width: Math.max(x1 - x0, 8), height: HEIGHT }}
             onClick={(e) => onActivate(e, d)}
             onPointerEnter={() => prefetch(d.file)}
@@ -183,7 +183,7 @@ function Bracket({ x0, x1, inset = 0 }: { x0: number; x1: number; inset?: number
       height={HEIGHT - 2 - inset * 2}
       rx={2}
       fill="none"
-      stroke="#fff"
+      stroke="currentColor"
       strokeWidth={1.5}
     />
   )
@@ -208,7 +208,7 @@ function DecadeTileRow() {
           onPointerEnter={() => prefetch(d.file)}
           className={cn(
             "bg-card flex min-h-10 w-20 shrink-0 flex-col gap-1 rounded-md border px-2 py-1.5 text-left",
-            d.id === decadeId && "border-white",
+            d.id === decadeId && "border-foreground",
           )}
         >
           <span className="text-xs font-semibold">{d.id.toUpperCase()}</span>

@@ -38,7 +38,7 @@ export function HomePage() {
                   data-decade-tile={d.id}
                   onPointerEnter={() => prefetch(d.file)}
                   onFocus={() => prefetch(d.file)}
-                  className="bg-card hover:bg-accent flex h-full min-h-20 flex-col gap-1.5 rounded-md border p-3 focus-visible:outline-2 focus-visible:outline-white"
+                  className="bg-card hover:bg-accent flex h-full min-h-20 flex-col gap-1.5 rounded-md border p-3 focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
                 >
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold">{d.id.toUpperCase()}</span>
@@ -53,7 +53,9 @@ export function HomePage() {
                     {hamCount > 0 && (
                       <>
                         {" · "}
-                        <span style={{ color: ham }}>{t.home.hamBandsInDecade(hamCount)}</span>
+                        <span className="text-amber-700 dark:text-amber-400">
+                          {t.home.hamBandsInDecade(hamCount)}
+                        </span>
                       </>
                     )}
                   </span>
@@ -79,7 +81,7 @@ export function HomePage() {
                 data-ham-card={b.id}
                 onPointerEnter={() => b.channelsRef && prefetch(b.channelsRef)}
                 onFocus={() => b.channelsRef && prefetch(b.channelsRef)}
-                className="bg-card hover:bg-accent flex h-full min-h-20 flex-col gap-1 rounded-md border border-l-4 p-3 focus-visible:outline-2 focus-visible:outline-white"
+                className="bg-card hover:bg-accent flex h-full min-h-20 flex-col gap-1 rounded-md border border-l-4 p-3 focus-visible:outline-2 focus-visible:outline-(--focus-ring)"
                 style={{ borderLeftColor: ham }}
               >
                 <span className="font-semibold">{pickText(b.name, lang)}</span>

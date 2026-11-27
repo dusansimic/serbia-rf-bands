@@ -24,12 +24,10 @@ export function ServiceChip({
       data-primary={primary}
       className={cn(
         "inline-flex items-center rounded-sm border px-1.5 py-0.5 text-[11px] leading-4 font-medium",
-        primary ? "tracking-wide text-black uppercase" : "bg-transparent",
+        primary ? "tracking-wide text-black uppercase" : "text-foreground bg-transparent",
         className,
       )}
-      style={
-        primary ? { backgroundColor: color, borderColor: color } : { borderColor: color, color }
-      }
+      style={primary ? { backgroundColor: color, borderColor: color } : { borderColor: color }}
     >
       {name}
       <span className="sr-only"> ({primary ? t.common.primary : t.common.secondary})</span>

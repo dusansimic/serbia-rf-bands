@@ -15,7 +15,7 @@ import { FootnoteContent } from "./footnote-content"
 import { footnoteKind } from "./footnote-data"
 
 const badgeClass =
-  "inline-flex min-h-6 min-w-6 items-center justify-center rounded-sm border px-1.5 text-[11px] leading-4 font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-white md:min-h-5"
+  "inline-flex min-h-6 min-w-6 items-center justify-center rounded-sm border px-1.5 text-[11px] leading-4 font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-(--focus-ring) md:min-h-5"
 
 /** Footnote id as a badge: popover on desktop, nested drawer on mobile. Text loads lazily. */
 export function FootnoteBadge({ id, className }: { id: string; className?: string }) {

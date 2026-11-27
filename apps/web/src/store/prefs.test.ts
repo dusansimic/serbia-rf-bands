@@ -4,11 +4,20 @@ import { usePrefs } from "./prefs"
 
 describe("prefs store", () => {
   beforeEach(() => {
-    usePrefs.setState({ language: "en", hamOnly: false, scaleMode: "linear" })
+    usePrefs.setState({ language: "en", hamOnly: false, scaleMode: "linear", theme: "dark" })
   })
 
   it("defaults to English", () => {
     expect(usePrefs.getState().language).toBe("en")
+  })
+
+  it("defaults to the dark theme and persists changes", () => {
+    expect(usePrefs.getState().theme).toBe("dark")
+    usePrefs.getState().setTheme("light")
+    expect(usePrefs.getState().theme).toBe("light")
+    expect(JSON.parse(localStorage.getItem("serbia-rf-bands:prefs") ?? "{}").state.theme).toBe(
+      "light",
+    )
   })
 
   it("updates the language", () => {
