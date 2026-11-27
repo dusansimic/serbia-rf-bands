@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "Footnote": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "itu",
+            "eca",
+            "srb"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "retired": {
+          "default": false,
+          "description": "Defined in Annex 1 but no longer referenced by any row of Table 1",
+          "type": "boolean"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "prov"
+      ],
+      "title": "Footnote",
+      "type": "object"
+    },
+    "Prov": {
+      "additionalProperties": false,
+      "description": "Provenance of a datum.",
+      "properties": {
+        "source": {
+          "description": "Source id, a key of manifest.sources",
+          "type": "string"
+        },
+        "page": {
+          "default": null,
+          "description": "1-based PDF page of the pinned source file",
+          "type": "integer"
+        },
+        "note": {
+          "default": null,
+          "type": "string"
+        },
+        "kind": {
+          "description": "extracted: parsed by code; transcribed: typed by hand from the document; derived: computed from other data",
+          "enum": [
+            "extracted",
+            "transcribed",
+            "derived"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "kind"
+      ],
+      "title": "Prov",
+      "type": "object"
+    },
+    "TextOpt": {
+      "additionalProperties": false,
+      "description": "Text that exists in at least one language; the other is missing in the sources (UI falls back).",
+      "properties": {
+        "sr": {
+          "default": null,
+          "type": "string"
+        },
+        "en": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "title": "TextOpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "itu",
+        "eca",
+        "srb"
+      ],
+      "type": "string"
+    },
+    "footnotes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Footnote"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "kind",
+    "footnotes"
+  ],
+  "title": "FootnoteFile",
+  "type": "object"
+}

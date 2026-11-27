@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "designator": {
+          "type": "string"
+        },
+        "legacy": {
+          "default": [],
+          "description": "Other names of the channel (old SRS names, zero-padded IARU forms)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "simplex",
+            "repeater",
+            "spot",
+            "digital",
+            "link"
+          ],
+          "type": "string"
+        },
+        "freqHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inputHz": {
+          "default": null,
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shiftHz": {
+          "default": null,
+          "type": "integer"
+        },
+        "ctcssHz": {
+          "default": null,
+          "type": "number"
+        },
+        "inputOf": {
+          "default": null,
+          "description": "70 cm grid cells that are the INPUT of a repeater (kind repeater, no inputHz): designator of that repeater",
+          "type": "string"
+        },
+        "segmentId": {
+          "default": null,
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "all",
+              "cw",
+              "narrow",
+              "mgm",
+              "digital",
+              "ssb",
+              "am",
+              "fm",
+              "dv",
+              "atv",
+              "datv",
+              "beacon",
+              "satellite",
+              "simplex",
+              "repeater_input",
+              "repeater_output",
+              "link",
+              "space",
+              "guard"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "reserved",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "withinRegulation": {
+          "default": true,
+          "description": "false: outside the RATEL repeater ranges (Pravilnik 82/24 Table 3)",
+          "type": "boolean"
+        },
+        "usage": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "prov": {
+          "default": [],
+          "description": "Provenance specific to this channel; the full provenance is ChannelFile.prov + Channel.prov",
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "designator",
+        "kind",
+        "freqHz",
+        "modes"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "Prov": {
+      "additionalProperties": false,
+      "description": "Provenance of a datum.",
+      "properties": {
+        "source": {
+          "description": "Source id, a key of manifest.sources",
+          "type": "string"
+        },
+        "page": {
+          "default": null,
+          "description": "1-based PDF page of the pinned source file",
+          "type": "integer"
+        },
+        "note": {
+          "default": null,
+          "type": "string"
+        },
+        "kind": {
+          "description": "extracted: parsed by code; transcribed: typed by hand from the document; derived: computed from other data",
+          "enum": [
+            "extracted",
+            "transcribed",
+            "derived"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "kind"
+      ],
+      "title": "Prov",
+      "type": "object"
+    },
+    "Text": {
+      "additionalProperties": false,
+      "description": "Bilingual text: `sr` is Serbian Latin (deterministically transliterated from Cyrillic), `en` English.",
+      "properties": {
+        "sr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sr",
+        "en"
+      ],
+      "title": "Text",
+      "type": "object"
+    },
+    "TextOpt": {
+      "additionalProperties": false,
+      "description": "Text that exists in at least one language; the other is missing in the sources (UI falls back).",
+      "properties": {
+        "sr": {
+          "default": null,
+          "type": "string"
+        },
+        "en": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "title": "TextOpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bandId": {
+      "type": "string"
+    },
+    "rasterHz": {
+      "description": "Frequency or bandwidth in integer hertz",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "numbering": {
+      "$ref": "#/$defs/Text"
+    },
+    "prov": {
+      "default": [],
+      "description": "Provenance shared by every channel of the file (70 cm: the Prilog 7 grid)",
+      "items": {
+        "$ref": "#/$defs/Prov"
+      },
+      "type": "array"
+    },
+    "channels": {
+      "items": {
+        "$ref": "#/$defs/Channel"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bandId",
+    "rasterHz",
+    "numbering",
+    "channels"
+  ],
+  "title": "ChannelFile",
+  "type": "object"
+}

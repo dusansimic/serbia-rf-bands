@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "footnotes": {
+          "default": [],
+          "description": "Footnotes printed on this service line",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "service",
+        "primary"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "AllocationRange": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "\"<lowHz>-<highHz>\" of the row",
+          "type": "string"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "description": "Range label as printed in the table",
+          "type": "string"
+        },
+        "ham": {
+          "default": false,
+          "description": "Has an amateur or amateur-satellite allocation",
+          "type": "boolean"
+        },
+        "hamBandId": {
+          "default": null,
+          "type": "string"
+        },
+        "allocations": {
+          "items": {
+            "$ref": "#/$defs/Allocation"
+          },
+          "type": "array"
+        },
+        "footnotes": {
+          "default": [],
+          "description": "Footnotes applying to the whole band",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "applications": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Application"
+          },
+          "type": "array"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "lowHz",
+        "highHz",
+        "label",
+        "allocations",
+        "prov"
+      ],
+      "title": "AllocationRange",
+      "type": "object"
+    },
+    "Application": {
+      "additionalProperties": false,
+      "properties": {
+        "services": {
+          "default": [],
+          "description": "Services of the table cell this application belongs to (empty: service-independent application)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "application": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "condition": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "regulation": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "standards": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "licensing": {
+          "default": [],
+          "items": {
+            "enum": [
+              "PZ",
+              "JN",
+              "PN",
+              "OO"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "transferable": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "application"
+      ],
+      "title": "Application",
+      "type": "object"
+    },
+    "Prov": {
+      "additionalProperties": false,
+      "description": "Provenance of a datum.",
+      "properties": {
+        "source": {
+          "description": "Source id, a key of manifest.sources",
+          "type": "string"
+        },
+        "page": {
+          "default": null,
+          "description": "1-based PDF page of the pinned source file",
+          "type": "integer"
+        },
+        "note": {
+          "default": null,
+          "type": "string"
+        },
+        "kind": {
+          "description": "extracted: parsed by code; transcribed: typed by hand from the document; derived: computed from other data",
+          "enum": [
+            "extracted",
+            "transcribed",
+            "derived"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "kind"
+      ],
+      "title": "Prov",
+      "type": "object"
+    },
+    "TextOpt": {
+      "additionalProperties": false,
+      "description": "Text that exists in at least one language; the other is missing in the sources (UI falls back).",
+      "properties": {
+        "sr": {
+          "default": null,
+          "type": "string"
+        },
+        "en": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "title": "TextOpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decade": {
+      "enum": [
+        "vlf",
+        "lf",
+        "mf",
+        "hf",
+        "vhf",
+        "uhf",
+        "shf",
+        "ehf",
+        "thf"
+      ],
+      "type": "string"
+    },
+    "ranges": {
+      "items": {
+        "$ref": "#/$defs/AllocationRange"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "decade",
+    "ranges"
+  ],
+  "title": "AllocationFile",
+  "type": "object"
+}

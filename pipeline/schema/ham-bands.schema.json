@@ -1,0 +1,350 @@
+{
+  "$defs": {
+    "ClassRights": {
+      "additionalProperties": false,
+      "properties": {
+        "maxPowerW": {
+          "type": "number"
+        },
+        "powerRef": {
+          "enum": [
+            "PEP",
+            "ERP",
+            "EIRP"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "maxPowerW",
+        "powerRef"
+      ],
+      "title": "ClassRights",
+      "type": "object"
+    },
+    "HamBand": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "classes": {
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rights": {
+          "items": {
+            "$ref": "#/$defs/Rights"
+          },
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "type": "array"
+        },
+        "spots": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "type": "array"
+        },
+        "rangeIds": {
+          "default": [],
+          "description": "Allocation rows (alloc chunks) overlapping this band that contain an amateur service",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "channelsRef": {
+          "default": null,
+          "type": "string"
+        },
+        "channelCount": {
+          "default": null,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "lowHz",
+        "highHz",
+        "classes",
+        "rights",
+        "segments",
+        "spots"
+      ],
+      "title": "HamBand",
+      "type": "object"
+    },
+    "Prov": {
+      "additionalProperties": false,
+      "description": "Provenance of a datum.",
+      "properties": {
+        "source": {
+          "description": "Source id, a key of manifest.sources",
+          "type": "string"
+        },
+        "page": {
+          "default": null,
+          "description": "1-based PDF page of the pinned source file",
+          "type": "integer"
+        },
+        "note": {
+          "default": null,
+          "type": "string"
+        },
+        "kind": {
+          "description": "extracted: parsed by code; transcribed: typed by hand from the document; derived: computed from other data",
+          "enum": [
+            "extracted",
+            "transcribed",
+            "derived"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "kind"
+      ],
+      "title": "Prov",
+      "type": "object"
+    },
+    "Rights": {
+      "additionalProperties": false,
+      "properties": {
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "classes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ClassRights"
+          },
+          "propertyNames": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "type": "object"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TextOpt"
+          },
+          "type": "array"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "lowHz",
+        "highHz",
+        "status",
+        "classes",
+        "prov"
+      ],
+      "title": "Rights",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxBwHz": {
+          "default": null,
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "all",
+              "cw",
+              "narrow",
+              "mgm",
+              "digital",
+              "ssb",
+              "am",
+              "fm",
+              "dv",
+              "atv",
+              "datv",
+              "beacon",
+              "satellite",
+              "simplex",
+              "repeater_input",
+              "repeater_output",
+              "link",
+              "space",
+              "guard"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "usage": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "lowHz",
+        "highHz",
+        "modes",
+        "usage",
+        "prov"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Spot": {
+      "additionalProperties": false,
+      "properties": {
+        "freqHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "kind": {
+          "enum": [
+            "calling",
+            "beacon",
+            "aprs",
+            "sstv",
+            "other"
+          ],
+          "type": "string"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "freqHz",
+        "label",
+        "kind",
+        "prov"
+      ],
+      "title": "Spot",
+      "type": "object"
+    },
+    "Text": {
+      "additionalProperties": false,
+      "description": "Bilingual text: `sr` is Serbian Latin (deterministically transliterated from Cyrillic), `en` English.",
+      "properties": {
+        "sr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sr",
+        "en"
+      ],
+      "title": "Text",
+      "type": "object"
+    },
+    "TextOpt": {
+      "additionalProperties": false,
+      "description": "Text that exists in at least one language; the other is missing in the sources (UI falls back).",
+      "properties": {
+        "sr": {
+          "default": null,
+          "type": "string"
+        },
+        "en": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "title": "TextOpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bands": {
+      "items": {
+        "$ref": "#/$defs/HamBand"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bands"
+  ],
+  "title": "HamBandsFile",
+  "type": "object"
+}

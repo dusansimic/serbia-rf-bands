@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "description": "[key, kind, bandId, freqHz]: key is lower-case; freqHz is the band start (kind band) or the channel output\nfrequency (the web app resolves the channel from it)",
+      "items": {
+        "maxItems": 4,
+        "minItems": 4,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          },
+          {
+            "enum": [
+              "band",
+              "designator",
+              "legacy"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "description": "Frequency or bandwidth in integer hertz",
+            "minimum": 0,
+            "type": "integer"
+          }
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "title": "SearchFile",
+  "type": "object"
+}

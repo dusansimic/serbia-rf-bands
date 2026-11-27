@@ -1,0 +1,1144 @@
+{
+  "$defs": {
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "footnotes": {
+          "default": [],
+          "description": "Footnotes printed on this service line",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "service",
+        "primary"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "AllocationFile": {
+      "additionalProperties": false,
+      "properties": {
+        "decade": {
+          "enum": [
+            "vlf",
+            "lf",
+            "mf",
+            "hf",
+            "vhf",
+            "uhf",
+            "shf",
+            "ehf",
+            "thf"
+          ],
+          "type": "string"
+        },
+        "ranges": {
+          "items": {
+            "$ref": "#/$defs/AllocationRange"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "decade",
+        "ranges"
+      ],
+      "title": "AllocationFile",
+      "type": "object"
+    },
+    "AllocationRange": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "\"<lowHz>-<highHz>\" of the row",
+          "type": "string"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "description": "Range label as printed in the table",
+          "type": "string"
+        },
+        "ham": {
+          "default": false,
+          "description": "Has an amateur or amateur-satellite allocation",
+          "type": "boolean"
+        },
+        "hamBandId": {
+          "default": null,
+          "type": "string"
+        },
+        "allocations": {
+          "items": {
+            "$ref": "#/$defs/Allocation"
+          },
+          "type": "array"
+        },
+        "footnotes": {
+          "default": [],
+          "description": "Footnotes applying to the whole band",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "applications": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Application"
+          },
+          "type": "array"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "lowHz",
+        "highHz",
+        "label",
+        "allocations",
+        "prov"
+      ],
+      "title": "AllocationRange",
+      "type": "object"
+    },
+    "Application": {
+      "additionalProperties": false,
+      "properties": {
+        "services": {
+          "default": [],
+          "description": "Services of the table cell this application belongs to (empty: service-independent application)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "application": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "condition": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "regulation": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "standards": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "licensing": {
+          "default": [],
+          "items": {
+            "enum": [
+              "PZ",
+              "JN",
+              "PN",
+              "OO"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "transferable": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "application"
+      ],
+      "title": "Application",
+      "type": "object"
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "designator": {
+          "type": "string"
+        },
+        "legacy": {
+          "default": [],
+          "description": "Other names of the channel (old SRS names, zero-padded IARU forms)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "simplex",
+            "repeater",
+            "spot",
+            "digital",
+            "link"
+          ],
+          "type": "string"
+        },
+        "freqHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inputHz": {
+          "default": null,
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shiftHz": {
+          "default": null,
+          "type": "integer"
+        },
+        "ctcssHz": {
+          "default": null,
+          "type": "number"
+        },
+        "inputOf": {
+          "default": null,
+          "description": "70 cm grid cells that are the INPUT of a repeater (kind repeater, no inputHz): designator of that repeater",
+          "type": "string"
+        },
+        "segmentId": {
+          "default": null,
+          "type": "string"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "all",
+              "cw",
+              "narrow",
+              "mgm",
+              "digital",
+              "ssb",
+              "am",
+              "fm",
+              "dv",
+              "atv",
+              "datv",
+              "beacon",
+              "satellite",
+              "simplex",
+              "repeater_input",
+              "repeater_output",
+              "link",
+              "space",
+              "guard"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "reserved",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "withinRegulation": {
+          "default": true,
+          "description": "false: outside the RATEL repeater ranges (Pravilnik 82/24 Table 3)",
+          "type": "boolean"
+        },
+        "usage": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "prov": {
+          "default": [],
+          "description": "Provenance specific to this channel; the full provenance is ChannelFile.prov + Channel.prov",
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "designator",
+        "kind",
+        "freqHz",
+        "modes"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "ChannelFile": {
+      "additionalProperties": false,
+      "properties": {
+        "bandId": {
+          "type": "string"
+        },
+        "rasterHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "numbering": {
+          "$ref": "#/$defs/Text"
+        },
+        "prov": {
+          "default": [],
+          "description": "Provenance shared by every channel of the file (70 cm: the Prilog 7 grid)",
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/Channel"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bandId",
+        "rasterHz",
+        "numbering",
+        "channels"
+      ],
+      "title": "ChannelFile",
+      "type": "object"
+    },
+    "ChunkFiles": {
+      "additionalProperties": false,
+      "properties": {
+        "overview": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string"
+        },
+        "hamBands": {
+          "type": "string"
+        },
+        "footnotes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ChunkRef"
+          },
+          "propertyNames": {
+            "enum": [
+              "itu",
+              "eca",
+              "srb"
+            ]
+          },
+          "type": "object"
+        },
+        "channels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ChunkRef"
+          },
+          "description": "ham band id -> channel file",
+          "type": "object"
+        }
+      },
+      "required": [
+        "overview",
+        "search",
+        "hamBands",
+        "footnotes",
+        "channels"
+      ],
+      "title": "ChunkFiles",
+      "type": "object"
+    },
+    "ChunkRef": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "count"
+      ],
+      "title": "ChunkRef",
+      "type": "object"
+    },
+    "ClassRights": {
+      "additionalProperties": false,
+      "properties": {
+        "maxPowerW": {
+          "type": "number"
+        },
+        "powerRef": {
+          "enum": [
+            "PEP",
+            "ERP",
+            "EIRP"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "maxPowerW",
+        "powerRef"
+      ],
+      "title": "ClassRights",
+      "type": "object"
+    },
+    "DecadeInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "vlf",
+            "lf",
+            "mf",
+            "hf",
+            "vhf",
+            "uhf",
+            "shf",
+            "ehf",
+            "thf"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "file": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "lowHz",
+        "highHz",
+        "file",
+        "count"
+      ],
+      "title": "DecadeInfo",
+      "type": "object"
+    },
+    "Footnote": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "itu",
+            "eca",
+            "srb"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "retired": {
+          "default": false,
+          "description": "Defined in Annex 1 but no longer referenced by any row of Table 1",
+          "type": "boolean"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "prov"
+      ],
+      "title": "Footnote",
+      "type": "object"
+    },
+    "FootnoteFile": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "itu",
+            "eca",
+            "srb"
+          ],
+          "type": "string"
+        },
+        "footnotes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Footnote"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "footnotes"
+      ],
+      "title": "FootnoteFile",
+      "type": "object"
+    },
+    "GroupInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "color": {
+          "pattern": "^#[0-9a-f]{6}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "title": "GroupInfo",
+      "type": "object"
+    },
+    "HamBand": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "classes": {
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rights": {
+          "items": {
+            "$ref": "#/$defs/Rights"
+          },
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "type": "array"
+        },
+        "spots": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "type": "array"
+        },
+        "rangeIds": {
+          "default": [],
+          "description": "Allocation rows (alloc chunks) overlapping this band that contain an amateur service",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "channelsRef": {
+          "default": null,
+          "type": "string"
+        },
+        "channelCount": {
+          "default": null,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "lowHz",
+        "highHz",
+        "classes",
+        "rights",
+        "segments",
+        "spots"
+      ],
+      "title": "HamBand",
+      "type": "object"
+    },
+    "HamBandsFile": {
+      "additionalProperties": false,
+      "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/HamBand"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bands"
+      ],
+      "title": "HamBandsFile",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "dataVersion": {
+          "type": "string"
+        },
+        "generated": {
+          "description": "ISO date of the build",
+          "type": "string"
+        },
+        "sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceInfo"
+          },
+          "type": "object"
+        },
+        "services": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ServiceInfo"
+          },
+          "type": "object"
+        },
+        "groups": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GroupInfo"
+          },
+          "propertyNames": {
+            "enum": [
+              "fixed",
+              "mobile",
+              "broadcasting",
+              "amateur",
+              "radiodetermination",
+              "space",
+              "science",
+              "unallocated"
+            ]
+          },
+          "type": "object"
+        },
+        "licensing": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Text"
+          },
+          "propertyNames": {
+            "enum": [
+              "PZ",
+              "JN",
+              "PN",
+              "OO"
+            ]
+          },
+          "type": "object"
+        },
+        "decades": {
+          "items": {
+            "$ref": "#/$defs/DecadeInfo"
+          },
+          "type": "array"
+        },
+        "files": {
+          "$ref": "#/$defs/ChunkFiles"
+        }
+      },
+      "required": [
+        "dataVersion",
+        "generated",
+        "sources",
+        "services",
+        "groups",
+        "licensing",
+        "decades",
+        "files"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "OverviewFile": {
+      "additionalProperties": false,
+      "properties": {
+        "ranges": {
+          "description": "[lowHz, highHz, dominantGroup, ham] for every allocation row",
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array",
+            "items": [
+              {
+                "description": "Frequency or bandwidth in integer hertz",
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "description": "Frequency or bandwidth in integer hertz",
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "enum": [
+                  "fixed",
+                  "mobile",
+                  "broadcasting",
+                  "amateur",
+                  "radiodetermination",
+                  "space",
+                  "science",
+                  "unallocated"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ranges"
+      ],
+      "title": "OverviewFile",
+      "type": "object"
+    },
+    "Prov": {
+      "additionalProperties": false,
+      "description": "Provenance of a datum.",
+      "properties": {
+        "source": {
+          "description": "Source id, a key of manifest.sources",
+          "type": "string"
+        },
+        "page": {
+          "default": null,
+          "description": "1-based PDF page of the pinned source file",
+          "type": "integer"
+        },
+        "note": {
+          "default": null,
+          "type": "string"
+        },
+        "kind": {
+          "description": "extracted: parsed by code; transcribed: typed by hand from the document; derived: computed from other data",
+          "enum": [
+            "extracted",
+            "transcribed",
+            "derived"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "kind"
+      ],
+      "title": "Prov",
+      "type": "object"
+    },
+    "Rights": {
+      "additionalProperties": false,
+      "properties": {
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "classes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ClassRights"
+          },
+          "propertyNames": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "type": "object"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TextOpt"
+          },
+          "type": "array"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "lowHz",
+        "highHz",
+        "status",
+        "classes",
+        "prov"
+      ],
+      "title": "Rights",
+      "type": "object"
+    },
+    "SearchFile": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "description": "[key, kind, bandId, freqHz]: key is lower-case; freqHz is the band start (kind band) or the channel output\nfrequency (the web app resolves the channel from it)",
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "enum": [
+                  "band",
+                  "designator",
+                  "legacy"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "description": "Frequency or bandwidth in integer hertz",
+                "minimum": 0,
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "title": "SearchFile",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "lowHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "highHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxBwHz": {
+          "default": null,
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "modes": {
+          "items": {
+            "enum": [
+              "all",
+              "cw",
+              "narrow",
+              "mgm",
+              "digital",
+              "ssb",
+              "am",
+              "fm",
+              "dv",
+              "atv",
+              "datv",
+              "beacon",
+              "satellite",
+              "simplex",
+              "repeater_input",
+              "repeater_output",
+              "link",
+              "space",
+              "guard"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "usage": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "lowHz",
+        "highHz",
+        "modes",
+        "usage",
+        "prov"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "ServiceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "group": {
+          "enum": [
+            "fixed",
+            "mobile",
+            "broadcasting",
+            "amateur",
+            "radiodetermination",
+            "space",
+            "science",
+            "unallocated"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "group"
+      ],
+      "title": "ServiceInfo",
+      "type": "object"
+    },
+    "SourceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/Text"
+        },
+        "url": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "supplies": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "url",
+        "version",
+        "sha256",
+        "issuer",
+        "supplies",
+        "licence"
+      ],
+      "title": "SourceInfo",
+      "type": "object"
+    },
+    "Spot": {
+      "additionalProperties": false,
+      "properties": {
+        "freqHz": {
+          "description": "Frequency or bandwidth in integer hertz",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "$ref": "#/$defs/TextOpt"
+        },
+        "kind": {
+          "enum": [
+            "calling",
+            "beacon",
+            "aprs",
+            "sstv",
+            "other"
+          ],
+          "type": "string"
+        },
+        "prov": {
+          "items": {
+            "$ref": "#/$defs/Prov"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "freqHz",
+        "label",
+        "kind",
+        "prov"
+      ],
+      "title": "Spot",
+      "type": "object"
+    },
+    "Text": {
+      "additionalProperties": false,
+      "description": "Bilingual text: `sr` is Serbian Latin (deterministically transliterated from Cyrillic), `en` English.",
+      "properties": {
+        "sr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sr",
+        "en"
+      ],
+      "title": "Text",
+      "type": "object"
+    },
+    "TextOpt": {
+      "additionalProperties": false,
+      "description": "Text that exists in at least one language; the other is missing in the sources (UI falls back).",
+      "properties": {
+        "sr": {
+          "default": null,
+          "type": "string"
+        },
+        "en": {
+          "default": null,
+          "type": "string"
+        }
+      },
+      "title": "TextOpt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Aggregate of every file type; exists so one JSON Schema/TypeScript generation yields all types.",
+  "properties": {
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "overview": {
+      "$ref": "#/$defs/OverviewFile"
+    },
+    "search": {
+      "$ref": "#/$defs/SearchFile"
+    },
+    "alloc": {
+      "$ref": "#/$defs/AllocationFile"
+    },
+    "footnotes": {
+      "$ref": "#/$defs/FootnoteFile"
+    },
+    "hamBands": {
+      "$ref": "#/$defs/HamBandsFile"
+    },
+    "channels": {
+      "$ref": "#/$defs/ChannelFile"
+    }
+  },
+  "required": [
+    "manifest",
+    "overview",
+    "search",
+    "alloc",
+    "footnotes",
+    "hamBands",
+    "channels"
+  ],
+  "title": "Contract",
+  "type": "object"
+}
