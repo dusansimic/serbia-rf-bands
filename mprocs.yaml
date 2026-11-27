@@ -1,0 +1,5 @@
+procs:
+  web:
+    cmd: ["pnpm", "--filter", "web", "dev"]
+  test:
+    cmd: ["pnpm", "--filter", "web", "test", "--watch"]
