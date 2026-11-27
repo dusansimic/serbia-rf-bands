@@ -1,0 +1,25 @@
+# 2 m channels. No SRS VHF channel document exists (confirmed), so the channel list is generated in code from:
+#   - the FM simplex segment of the SRS VHF band plan on the 12.5 kHz raster (V17-V45, provenance kind "derived")
+#   - the space communication channels V16 / V64 named in the same plan
+#   - repeater channels RV48-RV63 extracted from SRS repeater rules Prilog 3 (srs-rpt-2025, page 9)
+#   - RV46/RV47: inside the RATEL Table 3 output range but absent from SRS Prilog 3 (status "reserved")
+# This file only carries notes and overrides.
+numbering:
+  sr: "IARU R1 (Tel Aviv 1996): V<nn> = 145,000 MHz + nn x 12,5 kHz; RV<nn> = repeater čiji je IZLAZ V<nn>, ulaz = izlaz - 600 kHz. Stari nazivi: S<k> (S20 = 145,500), R<k> (R0 = 145,600)."
+  en: "IARU R1 (Tel Aviv 1996): V<nn> = 145.000 MHz + nn x 12.5 kHz; RV<nn> = repeater whose OUTPUT is V<nn>, input = output - 600 kHz. Legacy names: S<k> (S20 = 145.500), R<k> (R0 = 145.600)."
+usage:
+  V19: FM internet voice gateway
+  V23: FM internet voice gateway
+  V27: FM internet voice gateway
+  V30: Digital voice calling
+  V40: FM calling
+  V16: "Space communication (manned spacecraft, 145.200 simplex or 145.200/145.800 split)"
+  V64: "Space communication (manned spacecraft downlink)"
+digital_spots:
+  - {freq_hz: 144800000, usage: "APRS (RATEL Table 3 digital simplex)", mode: digital}
+  - {freq_hz: 144812500, usage: "DV internet voice gateway", mode: dv}
+  - {freq_hz: 144825000, usage: "DV internet voice gateway", mode: dv}
+  - {freq_hz: 144837500, usage: "DV internet voice gateway", mode: dv}
+  - {freq_hz: 144850000, usage: "DV internet voice gateway", mode: dv}
+  - {freq_hz: 144862500, usage: "DV internet voice gateway", mode: dv}
+digital_spots_source: {source: srs-vhf-bandplan, page: 2}

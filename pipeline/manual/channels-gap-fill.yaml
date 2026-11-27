@@ -1,0 +1,35 @@
+# Lowest-precedence channel data (IARU R1 gap filler): 10 m and 6 m channels, and the 23 cm channels that SRS Prilog 3
+# does not list. Raster parameters only; the channels are generated in code from these formulas.
+10m:
+  # IARU R1 HF band plan 2020 (page 2): FM repeater channels RH1-RH8, input 29.520-29.590, output 29.620-29.690
+  # (formula out = 29.610 MHz + n x 10 kHz, in = out - 100 kHz); 29.600 FM calling, 29.610 FM simplex repeater (parrot).
+  # The 29.100-29.200 FM simplex segment has unnamed 10 kHz channels and is left as a segment only.
+  source: iaru-r1-hf-2020
+  page: 2
+  raster_hz: 10000
+  repeaters: {first: 1, last: 8, designator: "RH{n}", out_base_hz: 29610000, step_hz: 10000, shift_hz: -100000}
+  spots:
+    - {freq_hz: 29600000, designator: "29.600", usage: "FM calling channel", mode: fm}
+    - {freq_hz: 29610000, designator: "29.610", usage: "FM simplex repeater (parrot, input + output)", mode: fm}
+6m:
+  # IARU R1 VHF Handbook 10.03: F<nn> = 51.000 MHz + nn x 10 kHz (page 66), band plan on page 37:
+  # 51.410-51.590 FM/DV simplex (F41-F59, F51 = calling), 51.810-51.990 repeater outputs (RF81-RF99, input = output - 600 kHz).
+  # The -500 kHz option (outputs 50.710-50.890) has no IARU designators and is not generated.
+  source: iaru-r1-vhf-handbook
+  page: 66
+  raster_hz: 10000
+  base_hz: 51000000
+  simplex: {first: 41, last: 59, calling: 51}
+  repeaters: {first: 81, last: 99, shift_hz: -600000}
+23cm:
+  # SRS UHF band plan (page 2) / IARU R1 UHF plan; numbering of interior channels derived from the 25 kHz raster.
+  source: srs-uhf-bandplan
+  page: 2
+  raster_hz: 25000
+  simplex_sm: {first: 20, last: 39, base_hz: 1297000000, usage: {20: "FM centre of activity", 29: "DV calling"}, gateway_from: 36}
+  simplex_rs: {first: 1, last: 39, base_hz: 1298000000}
+  repeaters_r: {first: 20, last: 68, out_base_hz: 1258150000, shift_hz: 35000000}
+  repeaters_out28: {count: 28, out_base_hz: 1242025000, shift_hz: 28000000}
+  data_dd_hz: [1299075000, 1299225000, 1299375000, 1299525000, 1299675000]
+  data_dd_bw_hz: 150000
+  simplex_tail: {first_hz: 1299775000, last_hz: 1299975000}

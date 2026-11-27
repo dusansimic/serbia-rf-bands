@@ -1,0 +1,33 @@
+# SRS Prilog 7 (70 cm): segment labels. The labels are rotated text over the channel columns and are not part of the
+# PDF text layer; they were read by hand from a 300 dpi render (hence "transcribed"). `from`/`to` are channel numbers
+# (inclusive, U<n> = 430 MHz + n x 12.5 kHz). Channels not covered here (U0-U1, U640-U641, U800) have no label
+# ("Prilog 7 is silent") and are filled from the SRS UHF band plan. The colours of the PDF have no legend.
+# `usage_en` is the English rendering of `label`; `power_w` is the per-segment power hint printed in the label
+# (SRS hint, not part of RATEL Table 2).
+source: srs-p7-uhf
+page: 1
+segments:
+  - {from: 2, to: 31, label: "RPT +1,6 MHz (izlaz)", usage_en: "Repeater outputs, +1.6 MHz shift", modes: [repeater_output]}
+  - {from: 32, to: 47, label: "DIGI", usage_en: "Digital modes", modes: [digital]}
+  - {from: 48, to: 75, label: "DIGI RPT -7,6 MHz (ulaz)", usage_en: "Digital repeater inputs, -7.6 MHz shift", modes: [digital, repeater_input]}
+  - {from: 76, to: 83, label: "multi mode", usage_en: "Multi mode", modes: [all]}
+  - {from: 84, to: 129, label: "RPT -7,6 MHz (ulaz)", usage_en: "Repeater inputs, -7.6 MHz shift", modes: [repeater_input]}
+  - {from: 130, to: 147, label: "RPT +1,6 MHz (ulaz) / RPT -7,6 MHz (ulaz)", usage_en: "Repeater inputs, +1.6 MHz or -7.6 MHz shift", modes: [repeater_input]}
+  - {from: 148, to: 159, label: "RPT +1,6 MHz (ulaz)", usage_en: "Repeater inputs, +1.6 MHz shift", modes: [repeater_input]}
+  - {from: 160, to: 167, label: "CW - 1500W", usage_en: "CW", modes: [cw], power_w: 1500}
+  - {from: 168, to: 191, label: "CW, DIGI, SSB - 1500W", usage_en: "CW, digital modes, SSB", modes: [cw, digital, ssb], power_w: 1500}
+  - {from: 192, to: 199, label: "RADIO-FAROVI", usage_en: "Beacons", modes: [beacon]}
+  - {from: 200, to: 239, label: "CW, DIGI, FM, TV, SSB - 300W", usage_en: "CW, digital modes, FM, TV, SSB", modes: [cw, digital, fm, atv, ssb], power_w: 300}
+  - {from: 240, to: 271, label: "REPETITORI (ulazne frekvencije) - 30W", usage_en: "Repeater inputs", modes: [repeater_input], power_w: 30}
+  - {from: 272, to: 287, label: "FM - 30W", usage_en: "FM", modes: [fm], power_w: 30}
+  - {from: 288, to: 319, label: "CW, DIGI, FM, TV, SSB - 300W", usage_en: "CW, digital modes, FM, TV, SSB", modes: [cw, digital, fm, atv, ssb], power_w: 300}
+  - {from: 320, to: 367, label: "DIGI, ATV - 50W", usage_en: "Digital modes, ATV", modes: [digital, atv], power_w: 50}
+  - {from: 368, to: 399, label: "REPETITORI (izlazne frekvencije)", usage_en: "Repeater outputs", modes: [repeater_output]}
+  - {from: 400, to: 639, label: "SATELITI ! - CW, DIGI, FM, TV, SSB - 75W - 435-438 MHz", usage_en: "Satellites (435-438 MHz): CW, digital modes, FM, TV, SSB", modes: [satellite, cw, digital, fm, atv, ssb], power_w: 75}
+  - {from: 642, to: 655, label: "DIGI", usage_en: "Digital modes", modes: [digital]}
+  - {from: 656, to: 679, label: "DIGI RPT -7,6 MHz (izlaz)", usage_en: "Digital repeater outputs, -7.6 MHz shift", modes: [digital, repeater_output]}
+  - {from: 680, to: 683, label: "D.R. -7,6 MHz", usage_en: "Digital repeaters, -7.6 MHz shift", modes: [digital, repeater_output]}
+  - {from: 684, to: 691, label: "MULTI MODE", usage_en: "Multi mode", modes: [all]}
+  - {from: 692, to: 755, label: "RPT -7,6 MHz (izlaz)", usage_en: "Repeater outputs, -7.6 MHz shift", modes: [repeater_output]}
+  - {from: 756, to: 783, label: "DIGI", usage_en: "Digital modes (RU756-RU767 greyed out)", modes: [digital]}
+  - {from: 784, to: 799, label: "DIGI LINKS", usage_en: "Digital links", modes: [digital, link]}
