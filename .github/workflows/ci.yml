@@ -33,13 +33,12 @@ jobs:
 
   pipeline:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('pipeline/pyproject.toml') != '' }}
     defaults:
       run:
         working-directory: pipeline
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
       - run: uv sync --locked
