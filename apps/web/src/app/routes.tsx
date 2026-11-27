@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from "react-router"
+import { aboutLoader, bandLoader, decadeLoader, rangeLoader, rootLoader } from "@/data/loaders"
 import { RootLayout } from "./root-layout"
 import { RouteError } from "./route-error"
 import { AboutPage, BandPage, DecadePage, HomePage, RangePage } from "./placeholders"
@@ -6,6 +7,8 @@ import { AboutPage, BandPage, DecadePage, HomePage, RangePage } from "./placehol
 export const routes: RouteObject[] = [
   {
     path: "/",
+    id: "root",
+    loader: rootLoader,
     element: <RootLayout />,
     errorElement: <RouteError />,
     children: [
@@ -13,10 +16,10 @@ export const routes: RouteObject[] = [
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomePage /> },
-          { path: "d/:decade", element: <DecadePage /> },
-          { path: "d/:decade/r/:rangeId", element: <RangePage /> },
-          { path: "band/:bandId", element: <BandPage /> },
-          { path: "about", element: <AboutPage /> },
+          { path: "d/:decade", loader: decadeLoader, element: <DecadePage /> },
+          { path: "d/:decade/r/:rangeId", loader: rangeLoader, element: <RangePage /> },
+          { path: "band/:bandId", loader: bandLoader, element: <BandPage /> },
+          { path: "about", loader: aboutLoader, element: <AboutPage /> },
           { path: "*", element: <RouteError notFound /> },
         ],
       },
