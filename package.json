@@ -10,5 +10,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "gen:types": "pnpm --filter web gen:types"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
   }
 }
