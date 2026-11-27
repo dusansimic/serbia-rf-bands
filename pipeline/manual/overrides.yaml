@@ -1,0 +1,33 @@
+# Overrides for known parse defects.
+# footnote_text : replaces the parsed Serbian footnote text (Cyrillic as printed) keyed by footnote id
+# rows          : patches to parsed allocation rows keyed by row id "<lowHz>-<highHz>":
+#                 - {id: "7000000-7100000", application: 0, set: {condition_sr: "..."}}   (application = index in the row)
+#                 - {id: ..., allocation: 1, set: {primary: false}}
+footnote_text:
+  '5.149':
+    reason: >-
+      Annex 1 prints the band list in three columns; the PDF text extraction interleaves them. Reordered ascending
+      by frequency (the 52 bands of the Serbian WRC-2000 wording; the English EFIS text is the WRC-07 edition with
+      49).
+    text_sr: >-
+      Приликом доделе фреквенције станицама других служби у опсезима: 13360–13410 kHz, 25550–25670 kHz, 37.5–38.25
+      MHz, 73–74.6 MHz, 150.05–153 MHz, 322–328.6 MHz, 406.1–410 MHz, 608–614 MHz, 1330–1400 MHz, 1610.6–1613.8
+      MHz, 1660–1670 MHz, 1718.8–1722.2 MHz, 2655–2690 MHz, 3260–3267 MHz, 3332–3339 MHz, 3345.8–3352.5 MHz, 4825–4835
+      MHz, 4950–4990 MHz, 4990–5000 MHz, 6650–6675.2 MHz, 10.6–10.68 GHz, 14.47–14.5 GHz, 22.01–22.21 GHz, 22.21–22.5
+      GHz, 22.81–22.86 GHz, 23.07–23.12 GHz, 31.2–31.3 GHz, 31.5–31.8 GHz, 36.43–36.5 GHz, 42.5–43.5 GHz, 42.77–42.87
+      GHz, 43.07–43.17 GHz, 43.37–43.47 GHz, 48.94–49.04 GHz, 76–86 GHz, 92–94 GHz, 94.1–100 GHz, 102.00–109.5 GHz,
+      111.8–114.25 GHz, 128.33–128.59 GHz, 129.23–129.49 GHz, 130–134 GHz, 136–148.5 GHz, 151.5–158.5 GHz, 168.59–168.93
+      GHz, 171.11–171.45 GHz, 172.31–172.65 GHz, 173.52–173.85 GHz, 195.75–196.15 GHz, 209–226 GHz, 241–250 GHz,
+      252–275 GHz који су им намењени, од администрација се захтева да предузму све потребне кораке ради заштите
+      радио-астрономске службе од штетних сметњи. Емисије од станица у свемиру и станица на летелицама могу бити
+      врло озбиљан извор сметњи радио-астрономској служби (тачке 4.5 и 4.6 и члан 29. Правилника). (WRC-2000)
+rows:
+  # 1452-1492 MHz: the regulation cell of the T-DAB application wraps over the row rule; "revised in Constanta" lands
+  # in the next (fixed-service) cell as a ghost application. The PDF text itself reads "Special Angement" (sic, missing
+  # letters in the source); the intended text is the Maastricht 2002 Special Arrangement as revised in Constanta.
+  - id: "1452000000-1492000000"
+    application: 0
+    set: {regulation: ["Maastricht 2002 Special Arrangement, as revised in Constanta"]}
+  - id: "1452000000-1492000000"
+    application: 1
+    delete: true
